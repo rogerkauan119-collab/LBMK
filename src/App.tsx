@@ -81,8 +81,13 @@ const AnimatedRoutes: React.FC = () => {
 };
 
 export const App: React.FC = () => {
+  const routerBase =
+    typeof window !== 'undefined' && window.location.pathname.startsWith('/LBMK')
+      ? '/LBMK'
+      : '/';
+
   return (
-    <BrowserRouter>
+    <BrowserRouter basename={routerBase}>
       <AppProvider>
         <Header />
         <ToastContainer />

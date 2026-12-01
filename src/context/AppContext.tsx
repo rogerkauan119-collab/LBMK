@@ -14,6 +14,7 @@ import {
   ProjectItem,
 } from '../types';
 import { soundFX } from '../services/soundFX';
+import { apiFetch } from '../services/apiClient';
 
 interface ToastMessage {
   id: number;
@@ -184,7 +185,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   const refreshData = useCallback(async () => {
     try {
       setError(null);
-      const res = await fetch('/api/bootstrap');
+      const res = await apiFetch('/api/bootstrap');
       if (!res.ok) throw new Error('Falha ao carregar dados do servidor.');
       const json: BootstrapData = await res.json();
       setData(json);
@@ -232,7 +233,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     password: string
   ): Promise<{ ok: boolean; error?: string; user?: User }> => {
     try {
-      const res = await fetch('/api/auth/login', {
+      const res = await apiFetch('/api/auth/login', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ identifier, email: identifier, password }),
@@ -275,7 +276,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     password: string;
   }): Promise<{ ok: boolean; error?: string; user?: User }> => {
     try {
-      const res = await fetch('/api/auth/register', {
+      const res = await apiFetch('/api/auth/register', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload),
@@ -312,7 +313,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     newPassword: string;
   }): Promise<{ ok: boolean; error?: string }> => {
     try {
-      const res = await fetch('/api/auth/reset-password', {
+      const res = await apiFetch('/api/auth/reset-password', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload),
@@ -332,7 +333,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
 
   const markAllNotificationsRead = async () => {
     try {
-      await fetch('/api/notifications/read-all', { method: 'POST' });
+      await apiFetch('/api/notifications/read-all', { method: 'POST' });
       await refreshData();
     } catch {
       // ignora erro silencioso
@@ -341,7 +342,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
 
   const switchProfileQuick = async (role: UserRole) => {
     try {
-      const res = await fetch('/api/auth/login', {
+      const res = await apiFetch('/api/auth/login', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ quickRole: role }),
@@ -374,7 +375,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     }
   ): Promise<boolean> => {
     try {
-      const res = await fetch('/api/checkins', {
+      const res = await apiFetch('/api/checkins', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload),
@@ -401,7 +402,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   };
 
   const createTask = async (payload: Partial<TaskItem>): Promise<boolean> => {
-    const res = await fetch('/api/tasks', {
+    const res = await apiFetch('/api/tasks', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
@@ -419,7 +420,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   };
 
   const updateTaskStatus = async (id: number, status: TaskItem['status']) => {
-    await fetch(`/api/tasks/${id}`, {
+    await apiFetch(`/api/tasks/${id}`, {
       method: 'PATCH',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ status }),
@@ -429,7 +430,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   };
 
   const deleteTask = async (id: number) => {
-    await fetch(`/api/tasks/${id}`, { method: 'DELETE' });
+    await apiFetch(`/api/tasks/${id}`, { method: 'DELETE' });
     pushToast('TAREFA REMOVIDA', 'Item removido do quadro.', 'info');
     await refreshData();
   };
@@ -442,7 +443,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     terms_accepted: boolean;
     is_block?: boolean;
   }): Promise<boolean> => {
-    const res = await fetch('/api/bookings', {
+    const res = await apiFetch('/api/bookings', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
@@ -468,7 +469,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   };
 
   const updateBookingStatus = async (id: number, status: Booking['status']) => {
-    await fetch(`/api/bookings/${id}`, {
+    await apiFetch(`/api/bookings/${id}`, {
       method: 'PATCH',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ status }),
@@ -484,7 +485,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     purpose: string;
     policy_accepted: boolean;
   }): Promise<boolean> => {
-    const res = await fetch('/api/loans', {
+    const res = await apiFetch('/api/loans', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
@@ -504,7 +505,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   };
 
   const updateLoanStatus = async (id: number, status: LoanRequest['status']) => {
-    await fetch(`/api/loans/${id}`, {
+    await apiFetch(`/api/loans/${id}`, {
       method: 'PATCH',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ status }),
@@ -514,7 +515,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   };
 
   const createRestock = async (payload: Partial<RestockRequest>): Promise<boolean> => {
-    const res = await fetch('/api/restocks', {
+    const res = await apiFetch('/api/restocks', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
@@ -533,7 +534,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   };
 
   const updateRestockStatus = async (id: number, status: RestockRequest['status']) => {
-    await fetch(`/api/restocks/${id}`, {
+    await apiFetch(`/api/restocks/${id}`, {
       method: 'PATCH',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ status }),
@@ -547,7 +548,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     category: string;
     description: string;
   }): Promise<boolean> => {
-    const res = await fetch('/api/suggestions', {
+    const res = await apiFetch('/api/suggestions', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
@@ -566,7 +567,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   };
 
   const updateSuggestion = async (id: number, status: SuggestionItem['status'], admin_reply?: string) => {
-    await fetch(`/api/suggestions/${id}`, {
+    await apiFetch(`/api/suggestions/${id}`, {
       method: 'PATCH',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ status, admin_reply }),
@@ -576,7 +577,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   };
 
   const completeQuest = async (questId: number) => {
-    const res = await fetch(`/api/quests/${questId}/complete`, {
+    const res = await apiFetch(`/api/quests/${questId}/complete`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ email: user.email, userName: user.name }),
@@ -590,14 +591,14 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
 
   const saveMachine = async (payload: Partial<Machine> & { id?: number }) => {
     if (payload.id) {
-      await fetch(`/api/machines/${payload.id}`, {
+      await apiFetch(`/api/machines/${payload.id}`, {
         method: 'PATCH',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload),
       });
       pushToast('MÁQUINA ATUALIZADA', `${payload.name} salva com sucesso.`, 'success');
     } else {
-      await fetch('/api/machines', {
+      await apiFetch('/api/machines', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload),
@@ -608,20 +609,20 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   };
 
   const deleteMachine = async (id: number) => {
-    await fetch(`/api/machines/${id}`, { method: 'DELETE' });
+    await apiFetch(`/api/machines/${id}`, { method: 'DELETE' });
     pushToast('MÁQUINA REMOVIDA', 'Equipamento excluído do catálogo.', 'info');
     await refreshData();
   };
 
   const saveInventoryItem = async (payload: Partial<InventoryItem> & { id?: number }) => {
     if (payload.id) {
-      await fetch(`/api/inventory/${payload.id}`, {
+      await apiFetch(`/api/inventory/${payload.id}`, {
         method: 'PATCH',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload),
       });
     } else {
-      await fetch('/api/inventory', {
+      await apiFetch('/api/inventory', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload),
@@ -633,13 +634,13 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
 
   const saveProject = async (payload: Partial<ProjectItem> & { id?: number }) => {
     if (payload.id) {
-      await fetch(`/api/projects/${payload.id}`, {
+      await apiFetch(`/api/projects/${payload.id}`, {
         method: 'PATCH',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload),
       });
     } else {
-      await fetch('/api/projects', {
+      await apiFetch('/api/projects', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload),
@@ -650,7 +651,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   };
 
   const updateSiteContent = async (key: string, value: unknown) => {
-    await fetch(`/api/site-content/${key}`, {
+    await apiFetch(`/api/site-content/${key}`, {
       method: 'PUT',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ value }),
@@ -667,7 +668,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     matricula?: string;
     course?: string;
   }): Promise<boolean> => {
-    const res = await fetch('/api/users', {
+    const res = await apiFetch('/api/users', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(payload),
@@ -683,7 +684,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   };
 
   const updateUserRole = async (id: number, role: UserRole) => {
-    await fetch(`/api/users/${id}/role`, {
+    await apiFetch(`/api/users/${id}/role`, {
       method: 'PATCH',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ role }),

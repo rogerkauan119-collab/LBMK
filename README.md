@@ -1,5 +1,7 @@
 # LABMAKER · IFES Campus Serra
 
+🌐 **Endereço de Acesso Fixo (Online 24/7):** **[https://rogerkauan119-collab.github.io/LBMK/](https://rogerkauan119-collab.github.io/LBMK/)**
+
 Plataforma web full-stack oficial do **Laboratório Maker do IFES Campus Serra**, combinando identidade visual moderna institucional com detalhes de HUD 8-bits, gamificação (**MakerLab Quest**), quadro colaborativo de tarefas, agendamento de máquinas, empréstimos de recursos e painel administrativo completo.
 
 ---
