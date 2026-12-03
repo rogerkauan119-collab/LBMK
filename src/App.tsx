@@ -5,7 +5,7 @@ import { AppProvider, useApp } from './context/AppContext';
 import { Header } from './components/layout/Header';
 import { Footer } from './components/layout/Footer';
 import { ToastContainer } from './components/ui/ToastContainer';
-import { MascotRobotPixel } from './components/ui/PixelArts';
+import { LabMakerLogo } from './components/ui/LabMakerLogo';
 import { HomePage } from './pages/HomePage';
 import { CheckInLoginPage } from './pages/CheckInLoginPage';
 import { ProjectsPage } from './pages/ProjectsPage';
@@ -24,13 +24,13 @@ const AnimatedRoutes: React.FC = () => {
 
   if (loading) {
     return (
-      <div className="flex-1 bg-arcade-grid text-white flex flex-col items-center justify-center p-8 min-h-[70vh]">
-        <MascotRobotPixel className="w-20 h-20 animate-bounce mb-6" />
-        <p className="font-pixel text-accent text-sm sm:text-base tracking-widest">
-          LOADING LABMAKER OS...<span className="cursor-pixel-blink">_</span>
-        </p>
-        <p className="text-xs text-arcade-cyan font-mono mt-2">
-          Aquecendo bico 3D (210°C) · Carregando bancadas do IFES Campus Serra...
+      <div className="flex-1 bg-surface-warm text-surface-ink flex flex-col items-center justify-center p-8 min-h-[70vh]">
+        <LabMakerLogo variant="brand" size="md" />
+        <div className="mt-6 w-48 h-1.5 rounded-full bg-brand/15 overflow-hidden">
+          <div className="w-1/2 h-full bg-brand rounded-full animate-pulse" />
+        </div>
+        <p className="text-sm text-surface-ink/70 font-medium mt-3">
+          Carregando infraestrutura do LabMaker · IFES Campus Serra...
         </p>
       </div>
     );
@@ -38,15 +38,17 @@ const AnimatedRoutes: React.FC = () => {
 
   if (error) {
     return (
-      <div className="flex-1 bg-arcade-grid text-white flex flex-col items-center justify-center p-8 min-h-[70vh] text-center">
-        <p className="font-pixel text-red-400 text-sm uppercase">FALHA DE COMUNICAÇÃO COM O SERVIDOR</p>
-        <p className="text-sm text-gray-300 mt-2 max-w-md">{error}</p>
+      <div className="flex-1 bg-surface-warm text-surface-ink flex flex-col items-center justify-center p-8 min-h-[70vh] text-center">
+        <p className="font-display font-bold text-brand text-lg uppercase">
+          Falha ao carregar os dados do laboratório
+        </p>
+        <p className="text-sm text-surface-ink/75 mt-2 max-w-md">{error}</p>
         <button
           type="button"
           onClick={refreshData}
-          className="mt-5 px-5 py-2.5 rounded-xl bg-accent text-surface-ink font-pixel text-[10px]"
+          className="mt-5 px-5 py-2.5 rounded-xl bg-brand hover:bg-brand-dark text-white font-display font-semibold text-xs uppercase tracking-wider transition-colors"
         >
-          TENTAR NOVAMENTE
+          Tentar novamente
         </button>
       </div>
     );

@@ -22,7 +22,7 @@
   }
 
   body {
-    font-family: 'Rajdhani', 'Inter', sans-serif;
+    font-family: 'Inter', 'Rajdhani', sans-serif;
     background-color: var(--surface-warm);
     color: var(--text-ink);
     overflow-x: hidden;
@@ -37,12 +37,14 @@
 /* Fundo claro limpo (cinza-claro #E8E7E3 da identidade visual) */
 .bg-scanlines-light {
   background-color: #E8E7E3;
-  background-image: linear-gradient(180deg, #ECEBE8 0%, #E8E7E3 100%);
 }
 
-/* Capa com degradê oficial do PDF: Laranja Claro -> Cinza Claro -> Verde Claro */
+/* Capa moderna inspirada no manual (Cinza-claro #E8E7E3 com brilhos sutis #FDBA5A e #CEFFAD) */
 .bg-lbmk-cover {
-  background: linear-gradient(180deg, rgba(253, 186, 90, 0.45) 0%, #E8E7E3 35%, #E8E7E3 68%, rgba(206, 255, 173, 0.55) 100%);
+  background-color: #E8E7E3;
+  background-image:
+    radial-gradient(ellipse 70% 35% at 15% 0%, rgba(253, 186, 90, 0.28), transparent 70%),
+    radial-gradient(ellipse 65% 35% at 88% 100%, rgba(206, 255, 173, 0.32), transparent 70%);
 }
 
 /* Card branco limpo */
@@ -50,20 +52,20 @@
   background-color: #FFFFFF;
 }
 
-/* Fundo azul profundo institucional com matriz de pontos sutil */
+/* Fundo azul profundo institucional (#172EB9) com matriz sutil */
 .bg-royal-dots {
   background-color: var(--brand-primary);
-  background-image: radial-gradient(rgba(207, 214, 255, 0.18) 1.25px, transparent 1.25px);
+  background-image: radial-gradient(rgba(255, 255, 255, 0.12) 1px, transparent 1px);
   background-size: 28px 28px;
 }
 
-/* Fundo azul profundo institucional com grade técnica sutil */
+/* Fundo azul profundo institucional (#172EB9) com grade arquitetônica sutil */
 .bg-royal-grid {
   background-color: var(--brand-primary);
   background-image:
-    linear-gradient(to right, rgba(207, 214, 255, 0.08) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(207, 214, 255, 0.08) 1px, transparent 1px);
-  background-size: 44px 44px;
+    linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+  background-size: 48px 48px;
 }
 
 /* Fundo escuro arcade com grade ciano sutil */

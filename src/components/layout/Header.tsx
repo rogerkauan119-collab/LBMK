@@ -230,7 +230,7 @@ export const Header: React.FC = () => {
   return (
     <header
       ref={navRef}
-      className="sticky top-0 z-50 w-full bg-brand/95 backdrop-blur-md border-b-2 border-accent shadow-md"
+      className="sticky top-0 z-50 w-full bg-brand/95 backdrop-blur-md border-b border-white/15 shadow-sm"
     >
       {/* Faixa Superior: Logo à esquerda + Notificações e Login/Perfil ancorados à direita */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 py-2 flex items-center justify-between gap-3">
@@ -623,10 +623,10 @@ export const Header: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => navigateToTarget('/admin')}
-                  className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg font-body font-bold text-sm border transition-all ${
+                  className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg font-body font-semibold text-sm border transition-all ${
                     location.pathname.startsWith('/admin')
                       ? 'bg-lime text-surface-ink border-lime'
-                      : 'bg-arcade-bg text-arcade-cyan border-arcade-cyan/50'
+                      : 'bg-brand-dark text-white border-white/30 hover:bg-white/15'
                   }`}
                 >
                   <ShieldAlert className="w-3.5 h-3.5" />
