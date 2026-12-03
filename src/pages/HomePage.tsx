@@ -353,9 +353,17 @@ export const HomePage: React.FC = () => {
               </h2>
               <p className="text-surface-ink text-base sm:text-lg leading-relaxed">
                 Estruturado no térreo do Bloco 8 do <strong>IFES Campus Serra</strong>, o LabMaker
-                atua como um ambiente multidisciplinar onde estudantes, pesquisadores, servidores e
-                parceiros externos tiram projetos do papel por meio da metodologia{' '}
-                <em>learning by doing</em> (aprender fazendo).
+                atua como um programa de extensão e laboratório multiusuário onde estudantes,
+                pesquisadores, servidores e parceiros externos transformam projetos digitais em
+                protótipos físicos por meio da metodologia <em>learning by doing</em> (aprender
+                fazendo).
+              </p>
+              <p className="text-surface-ink/85 text-sm sm:text-base leading-relaxed">
+                Ao reunir manufatura aditiva (impressão 3D FDM e SLA), manufatura subtrativa
+                (fresagem de circuitos impressos e usinagem CNC), corte a laser CO2 e
+                instrumentação eletrônica em um único ambiente colaborativo, o espaço reduz o tempo
+                entre a concepção de uma ideia e a validação experimental em bancada — fortalecendo
+                a autonomia técnica dos estudantes e a transferência de tecnologia para a região.
               </p>
             </div>
 
@@ -456,15 +464,18 @@ export const HomePage: React.FC = () => {
                 <div className="flex items-center gap-2">
                   <Layers className="w-4 h-4 text-accent" />
                   <h4 className="font-display font-bold text-xs uppercase tracking-wider text-accent">
-                    Organização Técnica do Espaço
+                    Guia Rápido de Materiais & Processos
                   </h4>
                 </div>
                 <p className="text-sm text-brand-light leading-relaxed">
-                  O laboratório é dividido em zonas dedicadas de{' '}
-                  <strong className="text-white">Ferramentas & EPIs</strong>,{' '}
-                  <strong className="text-white">Eletrônica & Materiais</strong> e{' '}
-                  <strong className="text-white">Modelagem CAD & Fabricação Digital</strong>,
-                  garantindo rastreabilidade de insumos e segurança operacional em todas as bancadas.
+                  Escolher o processo correto economiza tempo e garante resistência ao protótipo:
+                  use <strong className="text-white">PLA</strong> para modelos conceituais rápidos,{' '}
+                  <strong className="text-white">PETG ou ABS</strong> para peças mecânicas sob
+                  esforço térmico/estrutural, <strong className="text-white">TPU</strong> para
+                  componentes flexíveis, <strong className="text-white">Resina SLA</strong> para
+                  detalhes submilimétricos e{' '}
+                  <strong className="text-white">MDF/Acrílico a Laser</strong> para gabinetes e
+                  estruturas planas com encaixe de precisão.
                 </p>
               </div>
             </div>

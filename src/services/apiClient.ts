@@ -8,7 +8,7 @@ interface CloudDbState extends Omit<BootstrapData, 'users'> {
   users: StoredUser[];
 }
 
-const STORAGE_KEY = 'labmaker_cloud_db_v2';
+const STORAGE_KEY = 'labmaker_cloud_db_v3';
 
 function createInitialCloudDb(): CloudDbState {
   const now = new Date().toISOString().slice(0, 19).replace('T', ' ');
@@ -96,27 +96,35 @@ function createInitialCloudDb(): CloudDbState {
       faq: [
         {
           q: 'Quem pode utilizar o LabMaker do IFES Campus Serra?',
-          a: 'Todos os estudantes e servidores do IFES Campus Serra podem agendar bancadas e equipamentos para projetos de ensino, pesquisa e extensão. Escolas públicas, empresas e membros da comunidade externa também podem agendar visitas técnicas e propor parcerias.',
+          a: 'Todos os estudantes e servidores do IFES Campus Serra podem agendar bancadas e equipamentos para projetos de ensino, pesquisa e extensão. Escolas públicas, empresas e membros da comunidade externa também podem agendar visitas técnicas e propor projetos cooperados junto à coordenação.',
+        },
+        {
+          q: 'Qual material escolher na Impressão 3D: PLA, PETG, ABS, TPU ou Resina SLA?',
+          a: 'O PLA (190°C–220°C) é ideal para protótipos visuais, maquetes e modelos didáticos por ser atóxico e fácil de imprimir. O PETG (230°C–250°C) oferece maior resistência mecânica e à umidade para suportes funcionais. O ABS suporta temperaturas mais altas (até ~95°C) em carcaças técnicas. O TPU é indicado para peças elásticas e absorção de impacto. Já a Resina SLA é recomendada quando o projeto exige acabamento liso e detalhes submilimétricos.',
         },
         {
           q: 'Quais formatos de arquivo são aceitos nas máquinas do laboratório?',
-          a: 'Para impressão 3D FDM e SLA aceitamos arquivos .STL, .OBJ e .3MF; para corte e gravação a laser, vetores em .DXF ou .SVG; e para fabricação de placas de circuito impresso (PCI), arquivos Gerber (.gbr/.zip) e furação Excellon (.drl).',
+          a: 'Para impressão 3D FDM e SLA aceitamos arquivos .STL, .OBJ e .3MF; para corte e gravação a laser CO2, vetores em .DXF ou .SVG (com textos convertidos em curvas); e para fresagem de placas de circuito impresso (PCI), arquivos Gerber (.gbr/.zip) acompanhados do arquivo de furação Excellon (.drl) e contorno Edge.Cuts.',
+        },
+        {
+          q: 'Quais materiais são proibidos na Cortadora a Laser CO2?',
+          a: 'Por segurança química e proteção óptica do equipamento, é estritamente proibido cortar PVC, vinil adesivo ou plásticos clorados no laser CO2, pois liberam gás cloro e ácido clorídrico altamente tóxicos e corrosivos. Utilize apenas materiais homologados como MDF, acrílico (PMMA), papelão e couro natural, sempre com exaustor e chiller ligados.',
+        },
+        {
+          q: 'Quais regras de projeto (DRC) devo usar no KiCad para fresar uma PCI?',
+          a: 'Como a fresagem CNC remove o cobre mecanicamente por isolamento de trilhas (isolation routing), configure no KiCad largura mínima de trilha entre 0,4 mm e 0,8 mm, espaçamento mínimo (clearance) de 0,4 mm a 0,6 mm, pads generosos para componentes passantes e contorno bem definido na camada Edge.Cuts.',
         },
         {
           q: 'Preciso pagar pelos filamentos, resinas ou chapas utilizados?',
-          a: 'Para projetos institucionais cadastrados no campus, disciplinas práticas e TCCs, o laboratório oferece cota de insumos básicos (PLA, fenolite e MDF). Para volumes maiores ou materiais especiais de engenharia, o usuário pode fornecer o próprio insumo homologado.',
-        },
-        {
-          q: 'Como faço para usar a Impressora 3D ou a Cortadora a Laser pela primeira vez?',
-          a: 'Crie sua conta na plataforma, consulte o guia técnico de segurança correspondente na aba Projetos & Documentação e solicite seu horário em "Agendar horário", aceitando o termo de responsabilidade operacional.',
+          a: 'Para projetos institucionais cadastrados no campus, disciplinas práticas e TCCs, o laboratório disponibiliza cota de insumos básicos (PLA, fenolite e MDF). Para volumes extensos ou polímeros especiais de engenharia, o usuário pode fornecer o próprio material homologado.',
         },
         {
           q: 'Como funciona o empréstimo de kits Arduino, ESP32 e instrumentos?',
-          a: 'Após o login, acesse "Empréstimo e Recursos" -> "Empréstimos", escolha o item disponível em estoque, informe a data prevista de devolução e confirme a Política de Empréstimos.',
+          a: 'Após criar sua conta e fazer login, acesse "Empréstimo e Recursos" -> "Empréstimos", escolha o item disponível no inventário, informe a data comprometida de devolução e aceite a Política de Empréstimos para retirar na bancada técnica.',
         },
         {
           q: 'Onde fica o LabMaker dentro do IFES Campus Serra?',
-          a: 'O laboratório está localizado no térreo do Bloco 8 do IFES Campus Serra (Rodovia ES-010, Km 6,5 — Manguinhos, Serra - ES).',
+          a: 'O laboratório está localizado no térreo do Bloco 8 do IFES Campus Serra (Rodovia ES-010, Km 6,5 — Manguinhos, Serra - ES, CEP 29173-087).',
         },
       ],
     },
@@ -607,47 +615,47 @@ function createInitialCloudDb(): CloudDbState {
     tutorials: [
       {
         id: 1,
-        title: 'Do STL à Peça: Fatiamento Seguro no OrcaSlicer / Cura',
+        title: 'Do Modelo 3D à Peça: Fatiamento FDM (PLA, PETG e ABS)',
         category: 'Impressão 3D',
         duration: '25 min',
         level: 'Iniciante',
         summary:
-          'Aprenda a configurar altura de camada, preenchimento gyroid, suportes em árvore e temperaturas para PLA e PETG nas impressoras do LabMaker.',
+          'Guia técnico para escolha de polímeros, orientação estrutural contra anisotropia no eixo Z, temperaturas de bico/mesa e prevenção de empenamento (warping).',
         steps: [
-          'Importe o arquivo .STL e oriente a face plana sobre a mesa.',
-          'Selecione o perfil oficial "IFES LabMaker K1 Max - 0.20mm Standard".',
-          'Verifique no preview se há overhangs sem suporte acima de 55°.',
-          'Exporte o G-Code e acompanhe os primeiros 3 minutos da 1ª camada.',
+          'Importe o arquivo .STL ou .3MF e posicione a maior face plana sobre a mesa para maximizar aderência e reduzir suportes.',
+          'Escolha o material adequado: PLA (190–220°C) para modelos conceituais, PETG (230–250°C, mesa 75°C) para peças funcionais ou ABS em câmara fechada.',
+          'Defina altura de camada (0,20 mm padrão), preenchimento gyroid (15–25%) e ative suportes em árvore apenas para overhangs acima de 55°.',
+          'Exporte o G-Code e acompanhe presencialmente os primeiros minutos da 1ª camada para validar nivelamento e aderência.',
         ],
       },
       {
         id: 2,
-        title: 'Exportando Gerber no KiCad para Fresagem de PCI',
+        title: 'Projeto no KiCad e Fresagem CNC de PCIs (Isolation Routing)',
         category: 'Fabricação de PCI',
         duration: '40 min',
         level: 'Intermediário',
         summary:
-          'Regras de Design (DRC) com trilhas mínimas de 0.4mm, espaçamento de isolamento e geração de furação Excellon.',
+          'Regras de Design (DRC) adaptadas à remoção mecânica de cobre com fresa V-bit, exportação Gerber/Excellon e mapeamento de nivelamento (autoleveling).',
         steps: [
-          'Configure Design Rules: largura mínima de trilha 0.4mm e clearance 0.35mm.',
-          'Adicione plano de terra (GND) em ambas as faces para reduzir tempo de fresagem.',
-          'Exporte F.Cu, B.Cu, Edge.Cuts e arquivo de furos (.drl).',
-          'Fixe a placa de fenolite com fita dupla-face de alta aderência e zere o eixo Z com probe.',
+          'Configure o DRC no KiCad com largura mínima de trilha de 0,4–0,8 mm, clearance mínimo de 0,4–0,6 mm e anéis anulares largos nos pads.',
+          'Desenhe o perímetro exato da placa na camada Edge.Cuts e evite planos de cobre extensos desnecessários para reduzir desgaste de fresa.',
+          'Exporte os Gerbers (F.Cu / B.Cu, Edge.Cuts) e a furação Excellon (.drl), gerando o isolamento (profundidade típica de 0,08–0,12 mm) no CAM.',
+          'Fixe a placa cobreada firmemente com fita dupla-face, execute o nivelamento de superfície (probe Z) e confira continuidade com multímetro após fresar.',
         ],
       },
       {
         id: 3,
-        title: 'Preparação de Vetores DXF/SVG para Corte a Laser',
+        title: 'Corte a Laser CO2: Vetorização, Kerf e Segurança Operacional',
         category: 'Corte a Laser',
         duration: '20 min',
         level: 'Iniciante',
         summary:
-          'Como separar camadas por cores (corte vs gravação raster), compensar o kerf de 0.15mm e operar o exaustor e chiller.',
+          'Preparação de arquivos DXF/SVG para MDF e acrílico (PMMA), cálculo de compensação de kerf (0,1–0,3 mm) para encaixes firmes e protocolo obrigatório de exaustão.',
         steps: [
-          'Converta todos os textos em curvas no Inkscape ou AutoCAD.',
-          'Use cor VERMELHA (#FF0000) para corte passante e PRETA (#000000) para gravação.',
-          'Ligue obrigatoriamente o Chiller CW-5000 e a exaustão antes de disparar o laser.',
-          'Ajuste a distância focal com o gabarito de acrílico de 6mm.',
+          'Converta textos em curvas, remova linhas duplicadas e separe camadas por cor (corte passante vs. gravação superficial).',
+          'Aplique compensação de kerf (espessura vaporizada pelo feixe, entre 0,1 e 0,3 mm) em projetos com encaixes press-fit ou finger-joint.',
+          'Confira o material: corte apenas MDF, acrílico ou insumos homologados — NUNCA corte PVC ou vinil devido à emissão de gás cloro corrosivo.',
+          'Ligue obrigatoriamente o chiller de refrigeração, o sistema de exaustão e o air assist, ajuste o foco e monitore visualmente todo o corte.',
         ],
       },
       {
@@ -657,12 +665,12 @@ function createInitialCloudDb(): CloudDbState {
         duration: '30 min',
         level: 'Intermediário',
         summary:
-          'Captura de nuvem de pontos, fechamento de malha e exportação em STL pronto para edição CAD e reprodução em impressora 3D.',
+          'Fluxo completo de captura de nuvem de pontos, alinhamento de múltiplas varreduras, fechamento de malha estanque e validação dimensional com paquímetro.',
         steps: [
-          'Posicione a peça sobre a mesa giratória com boa iluminação difusa.',
-          'Execute duas varreduras em ângulos complementares para cobrir a base e o topo.',
-          'Aplique alinhamento automático, remoção de ruído e fechamento de malha estanque.',
-          'Exporte em .STL ou .OBJ e valide as dimensões críticas com paquímetro.',
+          'Posicione a peça sobre a mesa giratória com iluminação difusa uniforme; em superfícies espelhadas ou pretas, aplique revestimento fosco removível.',
+          'Execute ao menos duas varreduras em ângulos complementares (base e topo) para capturar geometrias ocultas.',
+          'Realize o alinhamento das nuvens de pontos, remoção de ruídos e fechamento da malha (watertight) antes de exportar em .STL ou .OBJ.',
+          'Confira as cotas críticas na malha CAD com um paquímetro físico antes de enviar para reprodução em impressora 3D ou CNC.',
         ],
       },
     ],
