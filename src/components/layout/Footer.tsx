@@ -2,6 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { ExternalLink, MapPin, Mail, Clock, Trophy } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
+import { LabMakerLogo } from '../ui/LabMakerLogo';
 
 export const Footer: React.FC = () => {
   const { data, playClick } = useApp();
@@ -12,17 +13,13 @@ export const Footer: React.FC = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 grid grid-cols-1 md:grid-cols-4 gap-8">
         {/* Coluna 1: Identidade */}
         <div className="space-y-3">
-          <div className="flex flex-col">
-            <span className="font-pixel text-white text-sm tracking-wider">LABMAKER</span>
-            <span className="font-pixel text-accent text-[9px] mt-1">IFES CAMPUS SERRA</span>
-          </div>
+          <Link to="/" onClick={playClick} className="inline-block focus:outline-none">
+            <LabMakerLogo variant="accent" size="md" />
+          </Link>
           <p className="text-sm text-gray-300 leading-relaxed">
             Laboratório de Prototipagem, Manufatura Digital, Eletrônica e Inovação Aberta do Instituto
             Federal do Espírito Santo — Campus Serra.
           </p>
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded bg-brand-dark border border-arcade-cyan/40 text-arcade-cyan font-pixel text-[8px]">
-            STATUS: ONLINE · MODO MAKER 8-BITS
-          </div>
         </div>
 
         {/* Coluna 2: Navegação do Mapa do Site */}

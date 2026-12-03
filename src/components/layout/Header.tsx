@@ -25,6 +25,7 @@ import {
   KeyRound,
 } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
+import { LabMakerLogo } from '../ui/LabMakerLogo';
 
 interface DropdownLink {
   label: string;
@@ -232,27 +233,15 @@ export const Header: React.FC = () => {
       className="sticky top-0 z-50 w-full bg-brand/95 backdrop-blur-md border-b-2 border-accent shadow-md"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-x-4 gap-y-2.5">
-        {/* 1. Esquerda: Identidade Institucional LABMAKER · IFES CAMPUS SERRA */}
+        {/* 1. Esquerda: Logo Oficial LABMAKER — IMAGINAR E CONSTRUIR */}
         <Link
           to="/"
           onClick={() => navigateToTarget('/')}
           onMouseEnter={playHover}
-          className="flex items-center gap-3 group focus:outline-none shrink-0"
+          className="inline-flex items-center focus:outline-none shrink-0 py-0.5"
           aria-label="Ir para o início do LabMaker IFES Campus Serra"
         >
-          <div className="w-9 h-9 rounded-lg bg-brand-dark border border-accent/60 flex items-center justify-center">
-            <span className="font-display font-extrabold text-lime text-[11px] tracking-wider">
-              LBMK
-            </span>
-          </div>
-          <div className="flex flex-col leading-none">
-            <span className="font-display font-bold text-white text-sm sm:text-base tracking-wider">
-              LABMAKER
-            </span>
-            <span className="font-body font-semibold text-accent text-[10px] tracking-[0.16em] uppercase mt-0.5">
-              IFES CAMPUS SERRA
-            </span>
-          </div>
+          <LabMakerLogo variant="accent" size="sm" />
         </Link>
 
         {/* 2. Centro: Barra de Navegação SEMPRE VISÍVEL independente do zoom (sem hidden xl:flex) */}
