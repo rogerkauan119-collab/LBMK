@@ -464,7 +464,7 @@ export function seedDatabase() {
       title: 'LABMAKER · IFES CAMPUS SERRA',
       subtitle: 'Transforme ideias em protótipos reais. Um espaço aberto ao ensino, pesquisa, extensão e inovação tecnológica com manufatura digital, eletrônica e cultura maker.',
       hours: 'Segunda a Sexta · 08h00 às 21h00',
-      locationRoom: 'Bloco C · Sala 104 (Térreo) — IFES Campus Serra',
+      locationRoom: 'Bloco 8 · Térreo — IFES Campus Serra',
       email: 'labmaker.serra@ifes.edu.br',
       phone: '(27) 3348-9200 · Ramal 9245',
       address: 'Rodovia ES-010, Km 6,5 — Manguinhos, Serra - ES, CEP 29173-087'

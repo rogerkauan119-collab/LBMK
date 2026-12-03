@@ -12,12 +12,39 @@ import {
   Download,
   Image as ImageIcon,
   Paperclip,
+  Cpu,
+  HeartHandshake,
+  Bot,
+  GraduationCap,
 } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { ProjectFile } from '../types';
 
+const RESEARCH_LINES = [
+  {
+    title: 'Tecnologias Assistivas',
+    desc: 'Próteses impressas em 3D, órteses sob medida e dispositivos de acessibilidade de baixo custo.',
+    icon: HeartHandshake,
+  },
+  {
+    title: 'Robótica & Sistemas Autônomos',
+    desc: 'Chassi usinados, controle PID, placas dedicadas e integração de sensores ópticos e inerciais.',
+    icon: Bot,
+  },
+  {
+    title: 'IoT & Instrumentação',
+    desc: 'Monitoramento ambiental sem fio, telemetria LoRaWAN/MQTT e encapsulamentos estanques em resina.',
+    icon: Cpu,
+  },
+  {
+    title: 'Educação Tecnológica 4.0',
+    desc: 'Kits didáticos modulares cortados a laser e modelos táteis para apoio ao ensino público.',
+    icon: GraduationCap,
+  },
+];
+
 export const ProjectsPage: React.FC = () => {
-  const { data, user, saveProject, playClick, pushToast } = useApp();
+  const { data, user, isAuthenticated, saveProject, playClick, pushToast } = useApp();
   const navigate = useNavigate();
 
   const [categoryFilter, setCategoryFilter] = useState<string>('TODOS');
@@ -35,7 +62,14 @@ export const ProjectsPage: React.FC = () => {
   const projects = (data?.projects || []).filter((p) => p.approved === 1 || user.role === 'ADMIN');
   const tutorials = data?.tutorials || [];
 
-  const categories = ['TODOS', 'Impressão 3D', 'Fabricação de PCI', 'Corte a Laser', 'IoT & Embarcados', 'Usinagem CNC'];
+  const categories = [
+    'TODOS',
+    'Impressão 3D',
+    'Fabricação de PCI',
+    'Corte a Laser',
+    'IoT & Embarcados',
+    'Usinagem CNC',
+  ];
 
   const filteredProjects = projects.filter((p) => {
     const matchesCat = categoryFilter === 'TODOS' || p.category === categoryFilter;
@@ -72,9 +106,10 @@ export const ProjectsPage: React.FC = () => {
     const next: ProjectFile[] = [];
     Array.from(fileList).forEach((f) => {
       const ext = f.name.split('.').pop()?.toUpperCase() || 'ARQ';
-      const sizeMb = f.size > 1024 * 1024
-        ? `${(f.size / (1024 * 1024)).toFixed(1)} MB`
-        : `${Math.max(1, Math.round(f.size / 1024))} KB`;
+      const sizeMb =
+        f.size > 1024 * 1024
+          ? `${(f.size / (1024 * 1024)).toFixed(1)} MB`
+          : `${Math.max(1, Math.round(f.size / 1024))} KB`;
       next.push({
         name: f.name,
         size: sizeMb,
@@ -114,7 +149,7 @@ export const ProjectsPage: React.FC = () => {
       a.click();
     } else {
       const blob = new Blob(
-        [`Arquivo demonstrativo do LabMaker IFES Serra: ${file.name} (${file.type})`],
+        [`Arquivo técnico do projeto LabMaker IFES Campus Serra: ${file.name} (${file.type})`],
         { type: 'text/plain;charset=utf-8' }
       );
       const url = URL.createObjectURL(blob);
@@ -129,41 +164,41 @@ export const ProjectsPage: React.FC = () => {
 
   return (
     <div className="flex-1 bg-scanlines-light pb-16">
-      {/* Banner superior */}
-      <section className="bg-royal-grid text-white py-14 border-b-4 border-accent">
+      {/* Banner Institucional de Projetos */}
+      <section className="bg-royal-grid text-white py-14 border-b-2 border-accent">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
           <div>
-            <span className="inline-block px-3 py-1 rounded-full bg-white/10 border border-white/20 font-pixel text-[9px] text-accent uppercase">
-              PORTFÓLIO & BASE DE CONHECIMENTO
+            <span className="inline-block px-3 py-1 rounded-full bg-white/10 border border-white/20 font-body font-bold text-xs text-lime uppercase tracking-widest">
+              Acervo Técnico & Repositório Aberto
             </span>
             <h1 className="font-display font-bold text-3xl sm:text-5xl uppercase mt-2">
-              PROJETOS & TUTORIAIS MAKER
+              Projetos & Documentação
             </h1>
-            <p className="text-brand-light text-base mt-2 max-w-2xl">
-              Explore os protótipos criados por estudantes e pesquisadores do IFES Campus Serra e
-              acesse guias práticos passo a passo para operar as máquinas com segurança.
+            <p className="text-brand-light text-base mt-2 max-w-2xl leading-relaxed">
+              Consulte protótipos desenvolvidos no IFES Campus Serra, baixe arquivos técnicos de
+              modelagem 3D, leiautes de placas e manuais operacionais.
             </p>
           </div>
 
-          <div className="flex flex-wrap gap-3">
-            {user.role !== 'VISITANTE' ? (
+          <div className="flex flex-wrap gap-3 shrink-0">
+            {isAuthenticated ? (
               <button
                 type="button"
                 onClick={() => {
                   playClick();
                   setShowNewModal(true);
                 }}
-                className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-accent hover:bg-accent-hover text-surface-ink border-2 border-surface-ink shadow-neo font-display font-bold uppercase text-sm"
+                className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-accent hover:bg-accent-hover text-surface-ink font-display font-bold uppercase text-xs tracking-wider shadow-neo-sm transition-all"
               >
-                <PlusCircle className="w-4 h-4" /> PUBLICAR PROJETO
+                <PlusCircle className="w-4 h-4" /> Publicar Projeto
               </button>
             ) : (
               <button
                 type="button"
                 onClick={() => navigate('/acesso?redirect=/projetos')}
-                className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-accent text-surface-ink border-2 border-surface-ink shadow-neo font-display font-bold uppercase text-sm"
+                className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-accent hover:bg-accent-hover text-surface-ink font-display font-bold uppercase text-xs tracking-wider shadow-neo-sm transition-all"
               >
-                FAZER CHECK-IN PARA PUBLICAR <ArrowUpRight className="w-4 h-4" />
+                Entrar para Publicar <ArrowUpRight className="w-4 h-4" />
               </button>
             )}
           </div>
@@ -171,16 +206,50 @@ export const ProjectsPage: React.FC = () => {
       </section>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 py-12 space-y-16">
+        {/* Linhas de Desenvolvimento do LabMaker */}
+        <div>
+          <div className="mb-6">
+            <p className="font-body font-bold text-brand text-xs uppercase tracking-[0.2em]">
+              Áreas de Aplicação
+            </p>
+            <h2 className="font-display font-bold text-brand text-2xl sm:text-3xl uppercase mt-1">
+              Linhas de Prototipagem e Pesquisa
+            </h2>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            {RESEARCH_LINES.map((line) => {
+              const Icon = line.icon;
+              return (
+                <div
+                  key={line.title}
+                  className="bg-surface-light rounded-2xl border border-surface-ink/15 shadow-sm p-5 space-y-2.5"
+                >
+                  <div className="w-10 h-10 rounded-xl bg-brand/10 text-brand flex items-center justify-center">
+                    <Icon className="w-5 h-5" />
+                  </div>
+                  <h3 className="font-display font-bold text-brand text-sm uppercase">
+                    {line.title}
+                  </h3>
+                  <p className="text-xs sm:text-sm text-surface-ink/75 leading-relaxed">
+                    {line.desc}
+                  </p>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+
         {/* Barra de Busca + Filtros de Categoria */}
-        <div className="bg-white rounded-2xl border-2 border-surface-ink shadow-neo p-5 flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-4">
+        <div className="bg-surface-light rounded-2xl border border-surface-ink/15 shadow-neo p-5 flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-4">
           <div className="relative flex-1">
             <Search className="w-5 h-5 text-brand absolute left-3.5 top-1/2 -translate-y-1/2" />
             <input
               type="search"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Buscar projetos, placas PCI, impressão 3D, corte a laser ou tutoriais..."
-              className="w-full pl-11 pr-4 py-2.5 rounded-xl bg-[#F6F5F2] border border-gray-300 text-sm font-medium focus:border-brand"
+              placeholder="Pesquisar por título, tecnologia, autor ou guia técnico..."
+              className="w-full pl-11 pr-4 py-2.5 rounded-xl bg-surface-warm/50 border border-surface-ink/15 text-sm font-medium focus:border-brand"
             />
           </div>
 
@@ -193,10 +262,10 @@ export const ProjectsPage: React.FC = () => {
                   playClick();
                   setCategoryFilter(cat);
                 }}
-                className={`px-3.5 py-2 rounded-xl font-display font-bold uppercase text-xs border transition-all ${
+                className={`px-3.5 py-2 rounded-lg font-body font-bold uppercase text-xs border transition-all ${
                   categoryFilter === cat
-                    ? 'bg-brand text-white border-surface-ink shadow-neo-sm'
-                    : 'bg-[#F6F5F2] text-surface-ink border-gray-300 hover:border-brand'
+                    ? 'bg-brand text-white border-brand shadow-sm'
+                    : 'bg-surface-warm/50 text-surface-ink border-surface-ink/15 hover:border-brand'
                 }`}
               >
                 {cat}
@@ -205,25 +274,29 @@ export const ProjectsPage: React.FC = () => {
           </div>
         </div>
 
-        {/* Seção 1: Galeria de Projetos */}
+        {/* Seção 1: Galeria de Projetos com Imagens e Arquivos */}
         <div>
           <div className="flex items-center justify-between mb-6">
             <div>
-              <p className="font-pixel text-brand text-[9px] uppercase">GALERIA DO CAMPUS</p>
-              <h2 className="font-display font-bold text-brand text-2xl sm:text-4xl uppercase">
-                PROJETOS DESENVOLVIDOS NO LABMAKER
+              <p className="font-body font-bold text-brand text-xs uppercase tracking-[0.2em]">
+                Portfólio Acadêmico
+              </p>
+              <h2 className="font-display font-bold text-brand text-2xl sm:text-3xl uppercase mt-1">
+                Projetos Desenvolvidos
               </h2>
             </div>
-            <span className="font-pixel text-[10px] text-brand bg-brand-light/40 px-3 py-1.5 rounded-lg border border-brand/20">
-              {filteredProjects.length} PROJETOS
+            <span className="font-body font-bold text-xs text-brand bg-brand/10 px-3 py-1.5 rounded-lg border border-brand/20">
+              {filteredProjects.length} projetos listados
             </span>
           </div>
 
           {filteredProjects.length === 0 ? (
-            <div className="bg-white rounded-2xl border-2 border-surface-ink p-10 text-center">
-              <p className="font-pixel text-xs text-brand">NENHUM PROJETO ENCONTRADO_</p>
-              <p className="text-sm text-gray-600 mt-2">
-                Tente limpar o filtro de busca ou escolher outra categoria.
+            <div className="bg-surface-light rounded-2xl border border-surface-ink/15 p-10 text-center">
+              <p className="font-display font-bold text-sm text-brand uppercase">
+                Nenhum projeto encontrado para este filtro
+              </p>
+              <p className="text-sm text-surface-ink/70 mt-1.5">
+                Limpe o termo de busca ou selecione outra categoria técnica acima.
               </p>
             </div>
           ) : (
@@ -231,54 +304,56 @@ export const ProjectsPage: React.FC = () => {
               {filteredProjects.map((proj) => (
                 <article
                   key={proj.id}
-                  className="bg-white rounded-2xl border-2 border-surface-ink shadow-neo-lg overflow-hidden flex flex-col justify-between hover:-translate-y-1 transition-transform"
+                  className="bg-surface-light rounded-2xl border border-surface-ink/15 shadow-neo overflow-hidden flex flex-col justify-between hover:-translate-y-1 transition-transform"
                 >
                   <div>
-                    <div className="relative h-48 bg-arcade-bg overflow-hidden border-b-2 border-surface-ink">
+                    <div className="relative h-48 bg-arcade-bg overflow-hidden border-b border-surface-ink/10">
                       <img
                         src={proj.image_url}
                         alt={proj.title}
                         className="w-full h-full object-cover"
                       />
-                      <span className="absolute top-3 left-3 px-2.5 py-1 rounded bg-brand text-accent border border-accent font-pixel text-[8px] uppercase">
+                      <span className="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-brand/95 text-white font-body font-bold text-xs uppercase tracking-wider">
                         {proj.category}
                       </span>
                       <span
-                        className={`absolute top-3 right-3 px-2.5 py-1 rounded font-pixel text-[8px] uppercase border border-surface-ink ${
+                        className={`absolute top-3 right-3 px-2.5 py-1 rounded-md font-body font-bold text-xs uppercase ${
                           proj.status === 'CONCLUIDO'
                             ? 'bg-lime text-surface-ink'
                             : 'bg-accent text-surface-ink'
                         }`}
                       >
-                        {proj.status === 'CONCLUIDO' ? 'CONCLUÍDO' : 'EM CURSO'}
+                        {proj.status === 'CONCLUIDO' ? 'Concluído' : 'Em Andamento'}
                       </span>
                     </div>
 
                     <div className="p-5 space-y-3">
-                      <h3 className="font-display font-bold text-brand text-xl leading-snug">
+                      <h3 className="font-display font-bold text-brand text-lg leading-snug">
                         {proj.title}
                       </h3>
-                      <p className="text-sm text-gray-600 leading-relaxed">{proj.description}</p>
+                      <p className="text-sm text-surface-ink/80 leading-relaxed">
+                        {proj.description}
+                      </p>
 
-                      {/* Arquivos anexados do projeto (.STL, .PDF, .DXF, etc.) */}
                       {proj.files && proj.files.length > 0 && (
-                        <div className="pt-2 border-t border-gray-100 space-y-1.5">
+                        <div className="pt-3 border-t border-gray-100 space-y-1.5">
                           <p className="font-display font-bold text-[11px] uppercase text-brand flex items-center gap-1.5">
-                            <Paperclip className="w-3.5 h-3.5" /> Arquivos do Projeto ({proj.files.length})
+                            <Paperclip className="w-3.5 h-3.5" /> Arquivos Técnicos (
+                            {proj.files.length})
                           </p>
-                          <div className="space-y-1">
+                          <div className="space-y-1.5">
                             {proj.files.map((file, idx) => (
                               <button
                                 key={idx}
                                 type="button"
                                 onClick={() => handleDownloadFile(file)}
-                                className="w-full px-3 py-1.5 rounded-lg bg-[#F6F5F2] hover:bg-lime/40 border border-gray-200 flex items-center justify-between text-xs transition-colors"
+                                className="w-full px-3 py-2 rounded-lg bg-surface-warm/60 hover:bg-brand/10 border border-surface-ink/10 flex items-center justify-between text-xs transition-colors"
                               >
                                 <span className="flex items-center gap-2 truncate font-semibold text-surface-ink">
                                   <FileText className="w-3.5 h-3.5 text-brand shrink-0" />
                                   <span className="truncate">{file.name}</span>
                                 </span>
-                                <span className="flex items-center gap-1.5 shrink-0 font-mono text-[10px] text-brand font-bold">
+                                <span className="flex items-center gap-1.5 shrink-0 font-mono text-[11px] text-brand font-bold">
                                   {file.size}
                                   <Download className="w-3.5 h-3.5" />
                                 </span>
@@ -290,11 +365,12 @@ export const ProjectsPage: React.FC = () => {
                     </div>
                   </div>
 
-                  <div className="px-5 py-3.5 bg-[#F6F5F2] border-t border-gray-200 flex items-center justify-between text-xs">
-                    <span className="font-semibold text-surface-ink flex items-center gap-1.5">
-                      <Layers className="w-3.5 h-3.5 text-brand" /> {proj.author}
+                  <div className="px-5 py-3.5 bg-surface-warm/40 border-t border-gray-100 flex items-center justify-between text-xs">
+                    <span className="font-semibold text-surface-ink flex items-center gap-1.5 truncate">
+                      <Layers className="w-3.5 h-3.5 text-brand shrink-0" />
+                      <span className="truncate">{proj.author}</span>
                     </span>
-                    <span className="font-pixel text-[8px] text-green-700">VERIFICADO IFES</span>
+                    <span className="font-body font-bold text-brand shrink-0 ml-2">IFES Serra</span>
                   </div>
                 </article>
               ))}
@@ -302,13 +378,15 @@ export const ProjectsPage: React.FC = () => {
           )}
         </div>
 
-        {/* Seção 2: Tutoriais e Materiais Educativos */}
+        {/* Seção 2: Tutoriais e Procedimentos Operacionais */}
         <div>
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
             <div>
-              <p className="font-pixel text-brand text-[9px] uppercase">APRENDA NA PRÁTICA</p>
-              <h2 className="font-display font-bold text-brand text-2xl sm:text-4xl uppercase">
-                TUTORIAIS & MATERIAIS EDUCATIVOS
+              <p className="font-body font-bold text-brand text-xs uppercase tracking-[0.2em]">
+                Procedimentos Operacionais Padrão
+              </p>
+              <h2 className="font-display font-bold text-brand text-2xl sm:text-3xl uppercase mt-1">
+                Guias Técnicos & Materiais Educativos
               </h2>
             </div>
 
@@ -321,10 +399,10 @@ export const ProjectsPage: React.FC = () => {
                     playClick();
                     setTutorialCategory(cat);
                   }}
-                  className={`px-3 py-1.5 rounded-lg font-pixel text-[8px] uppercase border ${
+                  className={`px-3 py-1.5 rounded-lg font-body font-bold text-xs uppercase border transition-all ${
                     tutorialCategory === cat
-                      ? 'bg-accent text-surface-ink border-surface-ink shadow-neo-sm'
-                      : 'bg-white text-surface-ink border-gray-300'
+                      ? 'bg-accent text-surface-ink border-surface-ink/30'
+                      : 'bg-surface-light text-surface-ink border-surface-ink/15'
                   }`}
                 >
                   {cat}
@@ -333,33 +411,35 @@ export const ProjectsPage: React.FC = () => {
             </div>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
             {filteredTutorials.map((tut) => (
               <div
                 key={tut.id}
-                className="card-scanlines-white rounded-2xl border-2 border-surface-ink shadow-neo p-6 flex flex-col justify-between space-y-4"
+                className="card-scanlines-white rounded-2xl border border-surface-ink/15 shadow-neo p-6 flex flex-col justify-between space-y-4"
               >
                 <div className="space-y-3">
-                  <div className="flex items-center justify-between">
-                    <span className="px-2.5 py-1 rounded bg-brand text-white font-pixel text-[8px] uppercase">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="px-2.5 py-1 rounded-md bg-brand/10 text-brand font-body font-bold text-xs uppercase">
                       {tut.category}
                     </span>
-                    <span className="inline-flex items-center gap-1 text-xs font-bold text-gray-600">
-                      <Clock className="w-3.5 h-3.5 text-brand" /> {tut.duration} · {tut.level}
+                    <span className="inline-flex items-center gap-1 text-xs font-semibold text-surface-ink/70">
+                      <Clock className="w-3.5 h-3.5 text-brand" /> {tut.duration}
                     </span>
                   </div>
 
-                  <h3 className="font-display font-bold text-brand text-xl flex items-start gap-2">
-                    <BookOpen className="w-5 h-5 text-accent shrink-0 mt-1" />
+                  <h3 className="font-display font-bold text-brand text-base leading-snug flex items-start gap-2">
+                    <BookOpen className="w-4 h-4 text-accent shrink-0 mt-1" />
                     <span>{tut.title}</span>
                   </h3>
 
-                  <p className="text-sm text-gray-600">{tut.summary}</p>
+                  <p className="text-xs sm:text-sm text-surface-ink/80 leading-relaxed">
+                    {tut.summary}
+                  </p>
 
-                  <ol className="space-y-2 pt-2 border-t border-gray-200 text-xs text-surface-ink">
+                  <ol className="space-y-2 pt-3 border-t border-gray-100 text-xs text-surface-ink">
                     {tut.steps.map((step, i) => (
                       <li key={i} className="flex items-start gap-2">
-                        <CheckCircle2 className="w-4 h-4 text-green-600 shrink-0 mt-0.5" />
+                        <CheckCircle2 className="w-3.5 h-3.5 text-brand shrink-0 mt-0.5" />
                         <span>{step}</span>
                       </li>
                     ))}
@@ -373,42 +453,51 @@ export const ProjectsPage: React.FC = () => {
 
       {/* Modal de Publicar Projeto */}
       {showNewModal && (
-        <div className="fixed inset-0 z-50 bg-black/70 flex items-center justify-center p-4">
-          <div className="bg-white rounded-2xl border-2 border-surface-ink shadow-neo-lg max-w-lg w-full overflow-hidden">
-            <div className="bg-brand px-6 py-4 border-b-2 border-accent flex items-center justify-between">
-              <h3 className="font-display font-bold text-white text-xl uppercase">
-                CADASTRAR NOVO PROJETO MAKER
+        <div className="fixed inset-0 z-50 bg-black/65 flex items-center justify-center p-4">
+          <div className="bg-surface-light rounded-2xl border border-surface-ink/20 shadow-neo-lg max-w-lg w-full overflow-hidden">
+            <div className="bg-brand px-6 py-4 border-b border-accent flex items-center justify-between">
+              <h3 className="font-display font-bold text-white text-base uppercase">
+                Publicar Projeto no Acervo
               </h3>
               <button
                 type="button"
                 onClick={() => setShowNewModal(false)}
-                className="text-white font-pixel text-xs"
+                aria-label="Fechar modal"
+                className="text-white hover:text-accent font-bold text-sm"
               >
-                X
+                ✕
               </button>
             </div>
             <form onSubmit={handleCreateProject} className="p-6 space-y-4">
               <div>
-                <label className="block font-display font-bold text-xs uppercase text-brand mb-1">
-                  TÍTULO DO PROJETO *
+                <label
+                  htmlFor="proj-title"
+                  className="block font-display font-bold text-xs uppercase text-brand mb-1"
+                >
+                  Título do Projeto *
                 </label>
                 <input
+                  id="proj-title"
                   type="text"
                   required
                   value={title}
                   onChange={(e) => setTitle(e.target.value)}
-                  placeholder="Ex.: Robô Seguidor de Linha com Visão ESP32-CAM"
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-[#F6F5F2] border border-gray-300"
+                  placeholder="Ex.: Plataforma Robótica Seguidora de Linha com ESP32"
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-surface-warm/50 border border-surface-ink/20 text-sm"
                 />
               </div>
               <div>
-                <label className="block font-display font-bold text-xs uppercase text-brand mb-1">
-                  CATEGORIA TÉCNICA *
+                <label
+                  htmlFor="proj-cat"
+                  className="block font-display font-bold text-xs uppercase text-brand mb-1"
+                >
+                  Categoria Técnica *
                 </label>
                 <select
+                  id="proj-cat"
                   value={category}
                   onChange={(e) => setCategory(e.target.value)}
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-[#F6F5F2] border border-gray-300"
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-surface-warm/50 border border-surface-ink/20 text-sm"
                 >
                   <option value="Impressão 3D">Impressão 3D</option>
                   <option value="Fabricação de PCI">Fabricação de PCI</option>
@@ -418,39 +507,57 @@ export const ProjectsPage: React.FC = () => {
                 </select>
               </div>
               <div>
-                <label className="block font-display font-bold text-xs uppercase text-brand mb-1">
-                  DESCRIÇÃO TÉCNICA E RESULTADOS *
+                <label
+                  htmlFor="proj-desc"
+                  className="block font-display font-bold text-xs uppercase text-brand mb-1"
+                >
+                  Especificação Técnica e Resultados *
                 </label>
                 <textarea
+                  id="proj-desc"
                   rows={3}
                   required
                   value={description}
                   onChange={(e) => setDescription(e.target.value)}
-                  placeholder="Descreva materiais usados, máquinas operadas e aplicação..."
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-[#F6F5F2] border border-gray-300"
+                  placeholder="Descreva materiais utilizados, equipamentos operados e aplicação..."
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-surface-warm/50 border border-surface-ink/20 text-sm"
                 />
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="block font-display font-bold text-xs uppercase text-brand mb-1">
-                    IMAGEM DO PROJETO
-                  </label>
-                  <label className="w-full px-3 py-2 rounded-xl bg-[#F6F5F2] border border-dashed border-brand text-xs font-semibold text-brand flex items-center gap-2 cursor-pointer hover:bg-brand-light/20">
+                  <span className="block font-display font-bold text-xs uppercase text-brand mb-1">
+                    Foto do Protótipo
+                  </span>
+                  <label className="w-full px-3 py-2.5 rounded-xl bg-surface-warm/50 border border-dashed border-brand text-xs font-semibold text-brand flex items-center gap-2 cursor-pointer hover:bg-brand/5">
                     <ImageIcon className="w-4 h-4 shrink-0" />
-                    <span className="truncate">{imageUrl ? 'Imagem selecionada ✓' : 'Enviar imagem...'}</span>
-                    <input type="file" accept="image/*" onChange={handleImageUpload} className="hidden" />
+                    <span className="truncate">
+                      {imageUrl ? 'Imagem carregada ✓' : 'Selecionar imagem...'}
+                    </span>
+                    <input
+                      type="file"
+                      accept="image/*"
+                      onChange={handleImageUpload}
+                      className="hidden"
+                    />
                   </label>
                 </div>
                 <div>
-                  <label className="block font-display font-bold text-xs uppercase text-brand mb-1">
-                    ARQUIVOS (.STL, .PDF, .DXF)
-                  </label>
-                  <label className="w-full px-3 py-2 rounded-xl bg-[#F6F5F2] border border-dashed border-brand text-xs font-semibold text-brand flex items-center gap-2 cursor-pointer hover:bg-brand-light/20">
+                  <span className="block font-display font-bold text-xs uppercase text-brand mb-1">
+                    Arquivos (.STL, .PDF, .DXF)
+                  </span>
+                  <label className="w-full px-3 py-2.5 rounded-xl bg-surface-warm/50 border border-dashed border-brand text-xs font-semibold text-brand flex items-center gap-2 cursor-pointer hover:bg-brand/5">
                     <Paperclip className="w-4 h-4 shrink-0" />
                     <span className="truncate">
-                      {attachedFiles.length > 0 ? `${attachedFiles.length} arquivo(s) ✓` : 'Anexar arquivos...'}
+                      {attachedFiles.length > 0
+                        ? `${attachedFiles.length} arquivo(s) ✓`
+                        : 'Anexar arquivos...'}
                     </span>
-                    <input type="file" multiple onChange={handleFilesAttach} className="hidden" />
+                    <input
+                      type="file"
+                      multiple
+                      onChange={handleFilesAttach}
+                      className="hidden"
+                    />
                   </label>
                 </div>
               </div>
@@ -458,15 +565,15 @@ export const ProjectsPage: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setShowNewModal(false)}
-                  className="px-4 py-2 rounded-xl border border-gray-300 font-display font-bold uppercase text-xs"
+                  className="px-4 py-2 rounded-xl border border-surface-ink/20 font-body font-bold uppercase text-xs"
                 >
-                  CANCELAR
+                  Cancelar
                 </button>
                 <button
                   type="submit"
-                  className="px-5 py-2.5 rounded-xl bg-brand text-white border-2 border-surface-ink shadow-neo-sm font-display font-bold uppercase text-xs"
+                  className="px-5 py-2.5 rounded-xl bg-brand hover:bg-brand-dark text-white font-display font-bold uppercase text-xs tracking-wider"
                 >
-                  SALVAR NA GALERIA
+                  Salvar Projeto
                 </button>
               </div>
             </form>

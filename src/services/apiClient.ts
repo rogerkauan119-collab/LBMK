@@ -8,7 +8,7 @@ interface CloudDbState extends Omit<BootstrapData, 'users'> {
   users: StoredUser[];
 }
 
-const STORAGE_KEY = 'labmaker_cloud_db_v1';
+const STORAGE_KEY = 'labmaker_cloud_db_v2';
 
 function createInitialCloudDb(): CloudDbState {
   const now = new Date().toISOString().slice(0, 19).replace('T', ' ');
@@ -20,7 +20,7 @@ function createInitialCloudDb(): CloudDbState {
         subtitle:
           'Transforme ideias em protótipos reais. Um espaço aberto ao ensino, pesquisa, extensão e inovação tecnológica com manufatura digital, eletrônica e cultura maker.',
         hours: 'Segunda a Sexta · 08h00 às 21h00',
-        locationRoom: 'Bloco C · Sala 104 (Térreo) — IFES Campus Serra',
+        locationRoom: 'Bloco 8 · Térreo — IFES Campus Serra',
         email: 'labmaker.serra@ifes.edu.br',
         phone: '(27) 3348-9200 · Ramal 9245',
         address: 'Rodovia ES-010, Km 6,5 — Manguinhos, Serra - ES, CEP 29173-087',
@@ -49,17 +49,17 @@ function createInitialCloudDb(): CloudDbState {
       team: [
         {
           id: 'team-1',
-          name: 'ROSIANE ROCHA',
-          role: 'Professora Orientadora da Equipe',
-          badge: 'ORIENTADORA',
+          name: 'PROFA. DRA. ROSIANE RIBEIRO ROCHA',
+          role: 'Coordenadora e Orientadora do LabMaker',
+          badge: 'COORDENAÇÃO',
           isLead: true,
           image:
             'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=700&q=80',
         },
         {
           id: 'team-2',
-          name: 'GABRIEL TOZATTO',
-          role: 'Pesquisador em Automação & Sistemas',
+          name: 'PROF. DR. GABRIEL TOZATTO ZAGO',
+          role: 'Pesquisador em Automação, Controle e Sistemas',
           badge: '',
           isLead: false,
           image:
@@ -67,8 +67,8 @@ function createInitialCloudDb(): CloudDbState {
         },
         {
           id: 'team-3',
-          name: 'MARCOS SIMÃO',
-          role: 'Especialista em Eletrônica & Prototipagem',
+          name: 'PROF. DR. MARCOS SIMÃO GUIMARÃES',
+          role: 'Especialista em Eletrônica e Prototipagem de PCIs',
           badge: '',
           isLead: false,
           image:
@@ -76,8 +76,8 @@ function createInitialCloudDb(): CloudDbState {
         },
         {
           id: 'team-4',
-          name: 'RICHARD GODINEZ',
-          role: 'Desenvolvedor & Pesquisador Maker',
+          name: 'PROF. DR. RICHARD GODINEZ TELLO',
+          role: 'Pesquisador em Sistemas Embarcados e Inovação',
           badge: '',
           isLead: false,
           image:
@@ -85,8 +85,8 @@ function createInitialCloudDb(): CloudDbState {
         },
         {
           id: 'team-5',
-          name: 'FLÁVIO GARCIA',
-          role: 'Membro / Pesquisador de Projetos Tecnológicos',
+          name: 'PROF. DR. FLÁVIO GARCIA PEREIRA',
+          role: 'Pesquisador em Robótica e Projetos Tecnológicos',
           badge: '',
           isLead: false,
           image:
@@ -96,19 +96,27 @@ function createInitialCloudDb(): CloudDbState {
       faq: [
         {
           q: 'Quem pode utilizar o LabMaker do IFES Campus Serra?',
-          a: 'Todos os estudantes e servidores do IFES Campus Serra podem agendar bancadas e máquinas para projetos de ensino, pesquisa e extensão. A comunidade externa e empresas parceiras também podem agendar visitas técnicas e projetos cooperados.',
+          a: 'Todos os estudantes e servidores do IFES Campus Serra podem agendar bancadas e equipamentos para projetos de ensino, pesquisa e extensão. Escolas públicas, empresas e membros da comunidade externa também podem agendar visitas técnicas e propor parcerias.',
         },
         {
-          q: 'Preciso pagar pelos filamentos ou chapas utilizados?',
-          a: 'Para projetos institucionais cadastrados no campus e atividades de aula, o laboratório disponibiliza cota de insumos básicos (PLA, fenolite e MDF). Para demandas extensas ou específicas, o aluno pode trazer seu próprio insumo homologado.',
+          q: 'Quais formatos de arquivo são aceitos nas máquinas do laboratório?',
+          a: 'Para impressão 3D FDM e SLA aceitamos arquivos .STL, .OBJ e .3MF; para corte e gravação a laser, vetores em .DXF ou .SVG; e para fabricação de placas de circuito impresso (PCI), arquivos Gerber (.gbr/.zip) e furação Excellon (.drl).',
+        },
+        {
+          q: 'Preciso pagar pelos filamentos, resinas ou chapas utilizados?',
+          a: 'Para projetos institucionais cadastrados no campus, disciplinas práticas e TCCs, o laboratório oferece cota de insumos básicos (PLA, fenolite e MDF). Para volumes maiores ou materiais especiais de engenharia, o usuário pode fornecer o próprio insumo homologado.',
         },
         {
           q: 'Como faço para usar a Impressora 3D ou a Cortadora a Laser pela primeira vez?',
-          a: 'Basta criar sua conta ou fazer login na plataforma, consultar o tutorial de segurança correspondente e reservar seu horário aceitando os Termos de Responsabilidade.',
+          a: 'Crie sua conta na plataforma, consulte o guia técnico de segurança correspondente na aba Projetos & Documentação e solicite seu horário em "Agendar horário", aceitando o termo de responsabilidade operacional.',
         },
         {
-          q: 'Como funciona o empréstimo de kits Arduino, ESP32 e ferramentas?',
-          a: 'Após o login, acesse a aba "Empréstimo e Recursos" -> "Empréstimos", escolha o item disponível em estoque, selecione a data de devolução e confirme o aceite da Política de Empréstimos.',
+          q: 'Como funciona o empréstimo de kits Arduino, ESP32 e instrumentos?',
+          a: 'Após o login, acesse "Empréstimo e Recursos" -> "Empréstimos", escolha o item disponível em estoque, informe a data prevista de devolução e confirme a Política de Empréstimos.',
+        },
+        {
+          q: 'Onde fica o LabMaker dentro do IFES Campus Serra?',
+          a: 'O laboratório está localizado no térreo do Bloco 8 do IFES Campus Serra (Rodovia ES-010, Km 6,5 — Manguinhos, Serra - ES).',
         },
       ],
     },
@@ -288,6 +296,20 @@ function createInitialCloudDb(): CloudDbState {
           'https://images.unsplash.com/photo-1555664424-778a1e5e1b48?auto=format&fit=crop&w=900&q=80',
         icon_type: 'zap',
       },
+      {
+        id: 7,
+        name: 'SCANNER 3D ÓPTICO',
+        code: 'SCN-3D-07',
+        category: 'Digitalização & Engenharia Reversa',
+        short_desc:
+          'Digitalização tridimensional de peças mecânicas e objetos físicos para malha editável.',
+        specs:
+          'Precisão até 0.1mm / Exportação STL, OBJ e PLY / Mesa giratória sincronizada para engenharia reversa',
+        status: 'DISPONIVEL',
+        image_url:
+          'https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=900&q=80',
+        icon_type: 'cpu',
+      },
     ],
     projects: [
       {
@@ -352,6 +374,38 @@ function createInitialCloudDb(): CloudDbState {
         files: [
           { name: 'capsula-sla-estanque.stl', size: '3.2 MB', type: 'STL', url: '#' },
           { name: 'firmware-lorawan-esp32.zip', size: '510 KB', type: 'ZIP', url: '#' },
+        ],
+      },
+      {
+        id: 5,
+        title: 'Modelos Anatômicos e Mapas Táteis Inclusivos',
+        category: 'Impressão 3D',
+        author: 'Equipe de Extensão LabMaker',
+        description:
+          'Peças didáticas em relevo e modelos anatômicos impressos em múltiplos filamentos para apoio ao ensino inclusivo em escolas públicas.',
+        status: 'CONCLUIDO',
+        image_url:
+          'https://images.unsplash.com/photo-1631541909061-71e349d1f203?auto=format&fit=crop&w=800&q=80',
+        approved: 1,
+        files: [
+          { name: 'mapa-tatil-campus-serra.stl', size: '5.6 MB', type: 'STL', url: '#' },
+          { name: 'guia-pedagogico-impressao.pdf', size: '1.1 MB', type: 'PDF', url: '#' },
+        ],
+      },
+      {
+        id: 6,
+        title: 'Mini Bancada CNC Didática para Ensino de G-Code',
+        category: 'Usinagem CNC',
+        author: 'Gabriel Tozatto & Estudantes de Automação',
+        description:
+          'Estrutura compacta com guias lineares, suportes impressos em PETG e controladora GRBL utilizada nas aulas práticas de manufatura subtrativa.',
+        status: 'CONCLUIDO',
+        image_url:
+          'https://images.unsplash.com/photo-1581092335397-9583fe92d232?auto=format&fit=crop&w=800&q=80',
+        approved: 1,
+        files: [
+          { name: 'conjunto-mecanico-cnc.step', size: '6.4 MB', type: 'STEP', url: '#' },
+          { name: 'lista-materiais-bom.pdf', size: '420 KB', type: 'PDF', url: '#' },
         ],
       },
     ],
@@ -594,6 +648,21 @@ function createInitialCloudDb(): CloudDbState {
           'Use cor VERMELHA (#FF0000) para corte passante e PRETA (#000000) para gravação.',
           'Ligue obrigatoriamente o Chiller CW-5000 e a exaustão antes de disparar o laser.',
           'Ajuste a distância focal com o gabarito de acrílico de 6mm.',
+        ],
+      },
+      {
+        id: 4,
+        title: 'Digitalização 3D e Engenharia Reversa com Scanner Óptico',
+        category: 'Impressão 3D',
+        duration: '30 min',
+        level: 'Intermediário',
+        summary:
+          'Captura de nuvem de pontos, fechamento de malha e exportação em STL pronto para edição CAD e reprodução em impressora 3D.',
+        steps: [
+          'Posicione a peça sobre a mesa giratória com boa iluminação difusa.',
+          'Execute duas varreduras em ângulos complementares para cobrir a base e o topo.',
+          'Aplique alinhamento automático, remoção de ruído e fechamento de malha estanque.',
+          'Exporte em .STL ou .OBJ e valide as dimensões críticas com paquímetro.',
         ],
       },
     ],

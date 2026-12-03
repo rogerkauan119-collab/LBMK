@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import {
   ChevronLeft,
   ChevronRight,
@@ -7,8 +7,6 @@ import {
   Building2,
   ArrowUpRight,
   CheckCircle2,
-  AlertCircle,
-  Circle,
   Cpu,
   Printer,
   Cog,
@@ -19,15 +17,16 @@ import {
   MapPin,
   Clock,
   Mail,
-  Lock,
-  Sparkles,
   Camera,
   Target,
   Wrench,
   Layers,
+  BookOpen,
+  Microscope,
+  Compass,
+  Box,
 } from 'lucide-react';
 import { useApp } from '../context/AppContext';
-import { MascotRobotPixel, PixelMachineBadge } from '../components/ui/PixelArts';
 
 interface AboutImageSlot {
   id: string;
@@ -41,63 +40,81 @@ interface AboutImageSlot {
 const DEFAULT_ABOUT_SLOTS: AboutImageSlot[] = [
   {
     id: 'slot-1',
-    tag: 'ESPAÇO MAKER · VISÃO GERAL',
-    title: 'Bancadas Colaborativas & Impressão 3D',
-    caption: 'Ambiente integrado para prototipagem rápida, modelagem CAD e desenvolvimento de projetos.',
+    tag: 'INFRAESTRUTURA · BLOCO 8',
+    title: 'Parque de Manufatura Aditiva e Prototipagem Rápida',
+    caption:
+      'Impressoras 3D FDM de pequeno, médio e grande porte e estações de resina de alta resolução para validação funcional de peças.',
     defaultUrl:
       'https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=1000&q=80',
     spanClass: 'sm:col-span-2 h-56 sm:h-64',
   },
   {
     id: 'slot-2',
-    tag: 'ELETRÔNICA & PCI',
-    title: 'Fresagem e Soldagem SMD',
-    caption: 'Confecção de placas de circuito impresso e testes embarcados.',
+    tag: 'CIRCUITOS & EMBARCADOS',
+    title: 'Confecção de PCIs e Instrumentação',
+    caption: 'Fresagem de precisão em placas cobreadas, soldagem SMD e bancadas de teste.',
     defaultUrl:
       'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=700&q=80',
     spanClass: 'h-48 sm:h-52',
   },
   {
     id: 'slot-3',
-    tag: 'MANUFATURA & LASER',
-    title: 'Corte a Laser & Usinagem CNC',
-    caption: 'Precisão milimétrica em acrílico, MDF e polímeros.',
+    tag: 'CORTE & USINAGEM',
+    title: 'Processamento a Laser CO2 e CNC',
+    caption: 'Corte vetorial e gravação técnica em acrílico, MDF e polímeros de engenharia.',
     defaultUrl:
       'https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?auto=format&fit=crop&w=700&q=80',
     spanClass: 'h-48 sm:h-52',
   },
   {
     id: 'slot-4',
-    tag: 'ROBÓTICA & COMUNIDADE',
-    title: 'Oficinas, Pesquisa e Extensão no IFES Serra',
-    caption: 'Trabalho em equipe unindo estudantes, servidores e comunidade externa.',
+    tag: 'ENSINO, PESQUISA & EXTENSÃO',
+    title: 'Ambiente Multiusuário e Transferência Tecnológica',
+    caption:
+      'Integração entre projetos acadêmicos, iniciação científica, formação docente e demandas do setor produtivo.',
     defaultUrl:
       'https://images.unsplash.com/photo-1581092335397-9583fe92d232?auto=format&fit=crop&w=1000&q=80',
     spanClass: 'sm:col-span-2 h-48 sm:h-52',
   },
 ];
 
+const PROTOTYPING_WORKFLOW = [
+  {
+    step: '01',
+    title: 'Concepção & Modelagem Digital',
+    desc: 'Desenvolvimento do modelo tridimensional (CAD 3D), vetorização 2D ou projeto esquemático de circuito impresso (EDA).',
+  },
+  {
+    step: '02',
+    title: 'Preparação CAM & Fatiamento',
+    desc: 'Definição de parâmetros de material, geração de código de máquina (G-Code), trilhas de isolamento ou camadas de corte.',
+  },
+  {
+    step: '03',
+    title: 'Fabricação Assistida',
+    desc: 'Operação supervisionada em impressoras 3D, fresadora de PCI, cortadora a laser ou router CNC seguindo protocolos de segurança.',
+  },
+  {
+    step: '04',
+    title: 'Montagem, Testes & Iteração',
+    desc: 'Acabamento mecânico, integração eletrônica em bancada, aferição metrológica e validação prática do protótipo.',
+  },
+];
+
 export const HomePage: React.FC = () => {
-  const { data, user, playClick, playHover, switchProfileQuick } = useApp();
-  const navigate = useNavigate();
+  const { data, isAuthenticated, playClick, playHover } = useApp();
 
   const machines = data?.machines || [];
   const services = data?.siteContent?.services || [];
   const team = data?.siteContent?.team || [];
   const faq = data?.siteContent?.faq || [];
   const about = data?.siteContent?.about;
-  const tasks = data?.tasks || [];
 
-  // Contadores pixelados do quadro de tarefas (com fallback 12, 05, 08 idênticos à referência)
-  const completedCount = Math.max(12, tasks.filter((t) => t.status === 'CONCLUIDA').length);
-  const inProgressCount = Math.max(5, tasks.filter((t) => t.status === 'EM_ANDAMENTO').length);
-  const todoCount = Math.max(8, tasks.filter((t) => t.status === 'A_FAZER').length);
-
-  // Carrossel "RECURSOS DISPONÍVEIS" com rolagem contínua suave que pausa no hover e acende o card sob o mouse
   const [isPaused, setIsPaused] = useState(false);
   const [hoveredCardKey, setHoveredCardKey] = useState<string | null>(null);
   const carouselTrackRef = useRef<HTMLDivElement | null>(null);
   const [openFaq, setOpenFaq] = useState<number | null>(0);
+
   const [customSlotImages, setCustomSlotImages] = useState<Record<string, string>>(() => {
     try {
       const saved = localStorage.getItem('labmaker_about_slots');
@@ -121,18 +138,17 @@ export const HomePage: React.FC = () => {
     reader.readAsDataURL(file);
   };
 
-  // Rolagem contínua tipo carrossel que para instantaneamente ao aproximar o mouse
+  // Carrossel contínuo suave que para no hover
   useEffect(() => {
     const track = carouselTrackRef.current;
     if (!track || machines.length === 0) return;
 
     let animId: number;
-    const speed = 0.7; // velocidade suave em pixels por frame
+    const speed = 0.65;
 
     const step = () => {
       if (!isPaused && track) {
         track.scrollLeft += speed;
-        // Loop infinito suave quando chega na metade da pista duplicada
         const halfWidth = track.scrollWidth / 2;
         if (halfWidth > 0 && track.scrollLeft >= halfWidth) {
           track.scrollLeft -= halfWidth;
@@ -166,136 +182,153 @@ export const HomePage: React.FC = () => {
   const renderMachineIcon = (iconType: string) => {
     switch (iconType) {
       case 'cpu':
-        return <Cpu className="w-5 h-5 text-white" />;
+        return <Cpu className="w-5 h-5" />;
       case 'printer':
-        return <Printer className="w-5 h-5 text-white" />;
+        return <Printer className="w-5 h-5" />;
       case 'cog':
-        return <Cog className="w-5 h-5 text-white" />;
+        return <Cog className="w-5 h-5" />;
       case 'droplet':
-        return <Droplet className="w-5 h-5 text-white" />;
+        return <Droplet className="w-5 h-5" />;
       case 'flame':
-        return <Flame className="w-5 h-5 text-white" />;
+        return <Flame className="w-5 h-5" />;
       default:
-        return <Zap className="w-5 h-5 text-white" />;
+        return <Zap className="w-5 h-5" />;
     }
   };
 
-  // Lista duplicada para o carrossel infinito contínuo
+  const renderServiceIcon = (icon: string) => {
+    if (icon === 'cube') return <Box className="w-6 h-6 text-brand" />;
+    if (icon === 'bolt') return <Cpu className="w-6 h-6 text-brand" />;
+    return <Flame className="w-6 h-6 text-brand" />;
+  };
+
   const carouselMachines = machines.length > 0 ? [...machines, ...machines] : [];
 
   return (
     <div className="flex-1">
-      {/* 1. HERO PRINCIPAL — LABMAKER · IFES CAMPUS SERRA */}
-      <section className="bg-royal-grid text-white py-12 sm:py-16 border-b-4 border-accent relative overflow-hidden">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-          <div className="lg:col-span-7 space-y-5">
-            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 border border-white/25 font-pixel text-[9px] text-accent tracking-wider">
-              <Sparkles className="w-3.5 h-3.5 text-lime" />
-              {about?.badge || 'LABORATÓRIO DE INOVAÇÃO & PROTOTIPAGEM'}
+      {/* 1. HERO INSTITUCIONAL — LABMAKER · IFES CAMPUS SERRA */}
+      <section className="bg-royal-grid text-white py-16 sm:py-20 border-b-2 border-accent relative overflow-hidden">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+          {/* Coluna Esquerda: Apresentação Principal */}
+          <div className="lg:col-span-7 space-y-6">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/20 text-xs font-body font-bold uppercase tracking-widest text-lime">
+              <span>Programa de Extensão & Laboratório Multiusuário</span>
             </div>
 
-            <h1 className="font-display font-bold text-4xl sm:text-5xl lg:text-6xl uppercase tracking-tight leading-[1.03]">
+            <h1 className="font-display font-bold text-4xl sm:text-5xl lg:text-[54px] uppercase tracking-tight leading-[1.08]">
               {about?.title || 'LABMAKER · IFES CAMPUS SERRA'}
-              <span className="text-accent cursor-pixel-blink ml-1">_</span>
             </h1>
 
             <p className="text-base sm:text-lg text-brand-light max-w-2xl leading-relaxed font-medium">
-              {about?.subtitle ||
-                'Transforme ideias em protótipos reais. Impressão 3D FDM e SLA, fabricação de placas de circuito impresso (PCI), usinagem CNC, corte a laser e robótica colaborativa.'}
+              Espaço institucional de prototipagem rápida, fabricação digital e sistemas embarcados
+              do Instituto Federal do Espírito Santo — Campus Serra. Conectamos ensino, pesquisa
+              aplicada e extensão tecnológica para transformar projetos acadêmicos e demandas reais
+              em soluções funcionais.
             </p>
 
-            {/* Botões de ação: Entrar no IFES / Check-in + Explorar Recursos */}
-            <div className="flex flex-wrap items-center gap-3.5 pt-2">
+            {/* CTAs Principais */}
+            <div className="flex flex-wrap items-center gap-3.5 pt-1">
               <Link
-                to="/acesso"
+                to={isAuthenticated ? '/aluno?aba=agendar' : '/acesso'}
                 onClick={playClick}
                 onMouseEnter={playHover}
-                className="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-full bg-accent hover:bg-accent-hover text-surface-ink border-2 border-surface-ink shadow-neo font-display font-bold uppercase tracking-wider text-sm sm:text-base active:translate-x-[2px] active:translate-y-[2px] active:shadow-none transition-all"
+                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-accent hover:bg-accent-hover text-surface-ink font-display font-bold uppercase tracking-wider text-xs sm:text-sm shadow-neo-sm transition-all"
               >
-                ENTRAR NO IFES / CHECK-IN
-                <ArrowUpRight className="w-5 h-5 stroke-[2.5]" />
+                {isAuthenticated ? 'Agendar Equipamento' : 'Acessar / Cadastrar Conta'}
+                <ArrowUpRight className="w-4 h-4 stroke-[2.5]" />
               </Link>
 
               <Link
-                to="/equipamentos"
+                to="/projetos"
                 onClick={playClick}
                 onMouseEnter={playHover}
-                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-brand-dark hover:bg-arcade-bg text-white border-2 border-accent shadow-neo font-display font-bold uppercase tracking-wider text-sm sm:text-base active:translate-x-[2px] active:translate-y-[2px] active:shadow-none transition-all"
+                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-brand-dark/80 hover:bg-brand-dark text-white border border-white/25 font-display font-bold uppercase tracking-wider text-xs sm:text-sm transition-all"
               >
-                AGENDAR MÁQUINA
+                Explorar Projetos & Arquivos
               </Link>
             </div>
 
-            {/* Barra de troca rápida de perfil para avaliação imediata (Visitante, Aluno, Admin) */}
-            <div className="pt-3 flex flex-wrap items-center gap-2 text-xs">
-              <span className="font-pixel text-[8px] text-brand-light uppercase mr-1">
-                TESTAR PERFIL AGORA:
-              </span>
-              {(['VISITANTE', 'ALUNO', 'ADMIN'] as const).map((r) => (
-                <button
-                  key={r}
-                  type="button"
-                  onClick={() => switchProfileQuick(r)}
-                  className={`px-3 py-1 rounded border font-pixel text-[8px] transition-all ${
-                    user.role === r
-                      ? 'bg-lime text-surface-ink border-surface-ink shadow-neo-sm'
-                      : 'bg-brand-dark/80 text-white border-white/25 hover:border-accent'
-                  }`}
-                >
-                  {r}
-                </button>
-              ))}
+            {/* Indicadores Rápidos */}
+            <div className="pt-4 grid grid-cols-3 gap-4 border-t border-white/15 max-w-xl">
+              <div>
+                <p className="font-display font-bold text-xl sm:text-2xl text-accent">Bloco 8</p>
+                <p className="text-xs text-brand-light mt-0.5">Térreo · Campus Serra</p>
+              </div>
+              <div>
+                <p className="font-display font-bold text-xl sm:text-2xl text-lime">6+ Áreas</p>
+                <p className="text-xs text-brand-light mt-0.5">3D, PCI, Laser, CNC e IoT</p>
+              </div>
+              <div>
+                <p className="font-display font-bold text-xl sm:text-2xl text-white">Aberto</p>
+                <p className="text-xs text-brand-light mt-0.5">Comunidade Interna e Externa</p>
+              </div>
             </div>
           </div>
 
-          {/* Card Mascote + Ilustrações Pixel Art de Impressora 3D, Laser, PCI e Arduino */}
+          {/* Coluna Direita: Painel Técnico de Competências do Laboratório (substituindo o antigo mascote) */}
           <div className="lg:col-span-5">
-            <div className="bg-arcade-bg border-2 border-accent rounded-2xl p-6 shadow-neo-lg relative">
-              <div className="flex items-center justify-between border-b border-white/10 pb-4 mb-5">
-                <div className="flex items-center gap-3">
-                  <MascotRobotPixel className="w-16 h-16 shrink-0" />
-                  <div>
-                    <span className="inline-block px-2 py-0.5 rounded bg-lime text-surface-ink font-pixel text-[8px] uppercase">
-                      MASCOTE OFICIAL
-                    </span>
-                    <h2 className="font-pixel text-white text-xs sm:text-sm mt-1.5">
-                      ROBO-MAKER SERRA v2.6
-                    </h2>
-                    <p className="text-xs text-gray-300 mt-0.5">
-                      Óculos de proteção prontos! Escolha sua bancada:
-                    </p>
-                  </div>
+            <div className="bg-arcade-bg/95 border border-white/15 rounded-2xl p-6 sm:p-7 shadow-neo-lg space-y-5">
+              <div className="flex items-center justify-between border-b border-white/10 pb-4">
+                <div>
+                  <span className="text-[11px] font-body font-bold uppercase tracking-widest text-accent">
+                    Capacidade Instalada
+                  </span>
+                  <h2 className="font-display font-bold text-white text-lg uppercase mt-0.5">
+                    Frentes de Fabricação Digital
+                  </h2>
                 </div>
+                <span className="px-2.5 py-1 rounded-md bg-lime/15 border border-lime/40 text-lime text-xs font-body font-bold">
+                  Operacional
+                </span>
               </div>
 
-              <div className="grid grid-cols-2 gap-3">
-                <div className="p-3 rounded-xl bg-brand-dark/50 border border-white/10 flex items-center gap-3">
-                  <PixelMachineBadge type="printer3d" className="w-10 h-10 shrink-0" />
-                  <div>
-                    <p className="font-pixel text-[8px] text-accent">IMPRESSORA 3D</p>
-                    <p className="text-xs text-gray-300 mt-0.5">FDM & Resina 8K</p>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                <div className="p-4 rounded-xl bg-white/5 border border-white/10 space-y-2">
+                  <div className="w-9 h-9 rounded-lg bg-brand text-accent flex items-center justify-center">
+                    <Printer className="w-4 h-4" />
                   </div>
+                  <p className="font-display font-bold text-xs uppercase text-white">
+                    Manufatura Aditiva
+                  </p>
+                  <p className="text-xs text-gray-300 leading-relaxed">
+                    Impressoras FDM (PLA, PETG, ABS, TPU) e SLA em resina de alta precisão.
+                  </p>
                 </div>
-                <div className="p-3 rounded-xl bg-brand-dark/50 border border-white/10 flex items-center gap-3">
-                  <PixelMachineBadge type="laser" className="w-10 h-10 shrink-0" />
-                  <div>
-                    <p className="font-pixel text-[8px] text-accent">CORTE LASER</p>
-                    <p className="text-xs text-gray-300 mt-0.5">CO2 100W Precisão</p>
+
+                <div className="p-4 rounded-xl bg-white/5 border border-white/10 space-y-2">
+                  <div className="w-9 h-9 rounded-lg bg-brand text-lime flex items-center justify-center">
+                    <Cpu className="w-4 h-4" />
                   </div>
+                  <p className="font-display font-bold text-xs uppercase text-white">
+                    Prototipagem de PCIs
+                  </p>
+                  <p className="text-xs text-gray-300 leading-relaxed">
+                    Fresagem automatizada de placas cobreadas, furação e retrabalho SMD.
+                  </p>
                 </div>
-                <div className="p-3 rounded-xl bg-brand-dark/50 border border-white/10 flex items-center gap-3">
-                  <PixelMachineBadge type="pcb" className="w-10 h-10 shrink-0" />
-                  <div>
-                    <p className="font-pixel text-[8px] text-lime">PLACA PCI</p>
-                    <p className="text-xs text-gray-300 mt-0.5">Fresagem & SMD</p>
+
+                <div className="p-4 rounded-xl bg-white/5 border border-white/10 space-y-2">
+                  <div className="w-9 h-9 rounded-lg bg-brand text-accent flex items-center justify-center">
+                    <Flame className="w-4 h-4" />
                   </div>
+                  <p className="font-display font-bold text-xs uppercase text-white">
+                    Corte Laser & CNC
+                  </p>
+                  <p className="text-xs text-gray-300 leading-relaxed">
+                    Usinagem subtrativa e corte vetorial em acrílico, MDF e polímeros.
+                  </p>
                 </div>
-                <div className="p-3 rounded-xl bg-brand-dark/50 border border-white/10 flex items-center gap-3">
-                  <PixelMachineBadge type="arduino" className="w-10 h-10 shrink-0" />
-                  <div>
-                    <p className="font-pixel text-[8px] text-arcade-cyan">ARDUINO & IOT</p>
-                    <p className="text-xs text-gray-300 mt-0.5">ESP32 & Sensores</p>
+
+                <div className="p-4 rounded-xl bg-white/5 border border-white/10 space-y-2">
+                  <div className="w-9 h-9 rounded-lg bg-brand text-arcade-cyan flex items-center justify-center">
+                    <Compass className="w-4 h-4" />
                   </div>
+                  <p className="font-display font-bold text-xs uppercase text-white">
+                    Scanner 3D & IoT
+                  </p>
+                  <p className="text-xs text-gray-300 leading-relaxed">
+                    Digitalização tridimensional para engenharia reversa, robótica e embarcados.
+                  </p>
                 </div>
               </div>
             </div>
@@ -303,168 +336,167 @@ export const HomePage: React.FC = () => {
         </div>
       </section>
 
-      {/* 1.5. SEÇÃO SOBRE O LABMAKER — INFORMATIVA E COM SLOTS DE IMAGENS HARMÔNICOS */}
+      {/* 2. SEÇÃO SOBRE O LABMAKER — INFORMATIVA, INSTITUCIONAL E COM SLOTS HARMÔNICOS */}
       <section
         id="sobre"
-        className="scroll-mt-20 bg-lbmk-cover py-20 border-b-4 border-surface-ink"
+        className="scroll-mt-20 bg-lbmk-cover py-20 border-b border-surface-ink/15"
       >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 space-y-12">
-          {/* Cabeçalho da Seção Sobre */}
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 space-y-14">
+          {/* Cabeçalho Institucional da Seção Sobre */}
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
             <div className="space-y-3 max-w-3xl">
-              <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand text-lime border-2 border-surface-ink shadow-neo-sm font-pixel text-[8px] sm:text-[9px] uppercase tracking-wider">
-                PROJETO DE EXTENSÃO · IDENTIDADE & INOVAÇÃO
+              <span className="inline-block px-3 py-1 rounded-md bg-brand text-white font-display font-bold text-[11px] uppercase tracking-widest">
+                Sobre o Laboratório
               </span>
-              <h2 className="font-display font-extrabold text-brand text-3xl sm:text-5xl uppercase tracking-tight leading-[1.06]">
-                PRIMEIRO DE TUDO: O QUE É O LABMAKER?
+              <h2 className="font-display font-bold text-brand text-3xl sm:text-4xl uppercase tracking-tight leading-tight">
+                Inovação Aberta, Ensino Prático e Desenvolvimento Tecnológico
               </h2>
-              <p className="text-surface-ink text-base sm:text-lg font-medium leading-relaxed">
-                O <strong>LabMaker IFES Campus Serra</strong> é um laboratório criativo, aberto e
-                multidisciplinar onde estudantes, docentes e a comunidade externa desenvolvem
-                projetos práticos que unem <strong>tecnologia, inovação e educação</strong>.
+              <p className="text-surface-ink text-base sm:text-lg leading-relaxed">
+                Estruturado no térreo do Bloco 8 do <strong>IFES Campus Serra</strong>, o LabMaker
+                atua como um ambiente multidisciplinar onde estudantes, pesquisadores, servidores e
+                parceiros externos tiram projetos do papel por meio da metodologia{' '}
+                <em>learning by doing</em> (aprender fazendo).
               </p>
             </div>
 
-            {/* Pílulas de Palavras-Chave Oficiais */}
             <div className="flex flex-wrap gap-2">
               {[
-                '🧠 Criatividade',
-                '🤖 Tecnologia',
-                '💡 Inovação',
-                '🖨️ Impressoras 3D',
-                '🛠️ Mão na Massa',
-              ].map((kw) => (
+                'Prototipagem Rápida',
+                'Fabricação Digital',
+                'Sistemas Embarcados',
+                'Engenharia Reversa',
+              ].map((tag) => (
                 <span
-                  key={kw}
-                  className="px-3.5 py-2 rounded-xl bg-white text-brand border-2 border-surface-ink shadow-neo-sm font-display font-bold text-xs uppercase"
+                  key={tag}
+                  className="px-3.5 py-1.5 rounded-lg bg-surface-light text-brand border border-brand/20 font-body font-bold text-xs uppercase tracking-wider shadow-sm"
                 >
-                  {kw}
+                  {tag}
                 </span>
               ))}
             </div>
           </div>
 
-          {/* Grid Principal: Informações Estruturadas (5 cols) + Mosaico Harmônico de Slots de Imagens (7 cols) */}
+          {/* Os 3 Eixos Institucionais: Ensino, Pesquisa e Extensão */}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div className="bg-surface-light rounded-2xl border border-surface-ink/15 shadow-neo p-6 space-y-3">
+              <div className="w-10 h-10 rounded-xl bg-brand/10 text-brand flex items-center justify-center">
+                <BookOpen className="w-5 h-5" />
+              </div>
+              <h3 className="font-display font-bold text-brand text-base uppercase">
+                1. Ensino & Metodologias Ativas
+              </h3>
+              <p className="text-sm sm:text-base text-surface-ink/85 leading-relaxed">
+                Atua como extensão direta das salas de aula nos cursos técnicos, de graduação e
+                pós-graduação, viabilizando projetos integradores, maquetes funcionais, materiais
+                didáticos táteis e Trabalhos de Conclusão de Curso (TCC).
+              </p>
+            </div>
+
+            <div className="bg-surface-light rounded-2xl border border-surface-ink/15 shadow-neo p-6 space-y-3">
+              <div className="w-10 h-10 rounded-xl bg-brand/10 text-brand flex items-center justify-center">
+                <Microscope className="w-5 h-5" />
+              </div>
+              <h3 className="font-display font-bold text-brand text-base uppercase">
+                2. Pesquisa Aplicada & Inovação
+              </h3>
+              <p className="text-sm sm:text-base text-surface-ink/85 leading-relaxed">
+                Oferece suporte laboratorial a grupos de pesquisa e bolsistas de Iniciação
+                Científica e Tecnológica na construção de instrumentação customizada, robótica,
+                dispositivos de Internet das Coisas (IoT) e provas de conceito.
+              </p>
+            </div>
+
+            <div className="bg-surface-light rounded-2xl border border-surface-ink/15 shadow-neo p-6 space-y-3">
+              <div className="w-10 h-10 rounded-xl bg-brand/10 text-brand flex items-center justify-center">
+                <Target className="w-5 h-5" />
+              </div>
+              <h3 className="font-display font-bold text-brand text-base uppercase">
+                3. Extensão & Comunidade
+              </h3>
+              <p className="text-sm sm:text-base text-surface-ink/85 leading-relaxed">
+                Promove capacitações em tecnologias da Indústria 4.0 para professores e alunos da
+                rede pública, desenvolvimento de tecnologias assistivas e cooperação técnica com
+                empresas, incubadoras e empreendedores locais.
+              </p>
+            </div>
+          </div>
+
+          {/* Grid Principal: Fluxo de Trabalho + Setores (5 cols) & Mosaico Harmônico de Imagens (7 cols) */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
-            {/* Coluna Esquerda: Características, Objetivo e Setores do Lab */}
-            <div className="lg:col-span-5 flex flex-col justify-between gap-5">
-              {/* Card 1: Características Principais */}
-              <div className="bg-white rounded-2xl border-[2.5px] border-surface-ink shadow-neo p-6 space-y-3">
-                <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-xl bg-brand text-accent border-2 border-surface-ink flex items-center justify-center shrink-0">
-                    <Wrench className="w-5 h-5" />
-                  </div>
-                  <div>
-                    <span className="font-pixel text-[8px] text-brand uppercase">ESTRUTURA</span>
-                    <h3 className="font-display font-bold text-brand text-lg uppercase">
-                      CARACTERÍSTICAS PRINCIPAIS
-                    </h3>
-                  </div>
+            {/* Coluna Esquerda: Como funciona um projeto no LabMaker */}
+            <div className="lg:col-span-5 flex flex-col justify-between gap-6">
+              <div className="bg-surface-light rounded-2xl border border-surface-ink/15 shadow-neo p-6 space-y-4 flex-1">
+                <div className="flex items-center gap-2.5 border-b border-gray-100 pb-3">
+                  <Wrench className="w-5 h-5 text-brand" />
+                  <h3 className="font-display font-bold text-brand text-base uppercase">
+                    Ciclo de Prototipagem no Laboratório
+                  </h3>
                 </div>
-                <ul className="space-y-2.5 text-sm sm:text-base text-surface-ink font-medium">
-                  <li className="flex items-start gap-2.5">
-                    <CheckCircle2 className="w-5 h-5 text-brand shrink-0 mt-0.5" />
-                    <span>
-                      Equipado com ferramentas manuais e digitais de ponta: impressoras 3D (FDM e
-                      Resina SLA 8K), fresadora de PCI, router CNC, corte a laser CO2 e kits de
-                      robótica.
-                    </span>
-                  </li>
-                  <li className="flex items-start gap-2.5">
-                    <CheckCircle2 className="w-5 h-5 text-brand shrink-0 mt-0.5" />
-                    <span>
-                      Estimula a aprendizagem prática (<em>learning by doing</em>), o trabalho em
-                      equipe multidisciplinar e a resolução de problemas reais da sociedade e da
-                      indústria.
-                    </span>
-                  </li>
-                </ul>
+
+                <div className="space-y-4">
+                  {PROTOTYPING_WORKFLOW.map((item) => (
+                    <div key={item.step} className="flex items-start gap-3.5">
+                      <span className="w-8 h-8 rounded-lg bg-brand text-white font-display font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">
+                        {item.step}
+                      </span>
+                      <div>
+                        <h4 className="font-body font-bold text-base text-surface-ink">
+                          {item.title}
+                        </h4>
+                        <p className="text-xs sm:text-sm text-surface-ink/75 leading-relaxed mt-0.5">
+                          {item.desc}
+                        </p>
+                      </div>
+                    </div>
+                  ))}
+                </div>
               </div>
 
-              {/* Card 2: Nosso Objetivo */}
-              <div className="bg-brand text-white rounded-2xl border-[2.5px] border-surface-ink shadow-neo p-6 space-y-3">
-                <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-xl bg-accent text-surface-ink border-2 border-surface-ink flex items-center justify-center shrink-0">
-                    <Target className="w-5 h-5" />
-                  </div>
-                  <div>
-                    <span className="font-pixel text-[8px] text-lime uppercase">PROPÓSITO</span>
-                    <h3 className="font-display font-bold text-white text-lg uppercase">
-                      NOSSO OBJETIVO NO CAMPUS
-                    </h3>
-                  </div>
-                </div>
-                <p className="text-sm sm:text-base text-brand-light leading-relaxed font-medium">
-                  Criar um espaço de <strong>inovação aberta</strong> no IFES Campus Serra onde a
-                  comunidade acadêmica e parceiros externos possam experimentar, criar, aprender e
-                  transformar ideias em protótipos e soluções reais.
-                </p>
-              </div>
-
-              {/* Card 3: Divisão das Bancadas do Laboratório */}
-              <div className="bg-white rounded-2xl border-[2.5px] border-surface-ink shadow-neo p-5 space-y-3">
+              <div className="bg-brand text-white rounded-2xl p-6 shadow-neo space-y-3">
                 <div className="flex items-center gap-2">
-                  <Layers className="w-4 h-4 text-brand" />
-                  <h4 className="font-display font-bold text-brand text-sm uppercase tracking-wider">
-                    SETORES & ARMÁRIOS TÉCNICOS DO LAB
+                  <Layers className="w-4 h-4 text-accent" />
+                  <h4 className="font-display font-bold text-xs uppercase tracking-wider text-accent">
+                    Organização Técnica do Espaço
                   </h4>
                 </div>
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs">
-                  <div className="p-3 rounded-xl bg-lime/40 border border-surface-ink/20">
-                    <p className="font-display font-bold text-brand uppercase">01. Ferramentas & EPI</p>
-                    <p className="text-surface-ink/80 mt-1">
-                      Instrumentos de bancada, medição e proteção individual obrigatória.
-                    </p>
-                  </div>
-                  <div className="p-3 rounded-xl bg-accent/30 border border-surface-ink/20">
-                    <p className="font-display font-bold text-brand uppercase">
-                      02. Eletrônica & PCI
-                    </p>
-                    <p className="text-surface-ink/80 mt-1">
-                      Componentes SMD, sensores, microcontroladores ESP32 e Arduino.
-                    </p>
-                  </div>
-                  <div className="p-3 rounded-xl bg-brand-light/40 border border-surface-ink/20">
-                    <p className="font-display font-bold text-brand uppercase">
-                      03. Informática & 3D
-                    </p>
-                    <p className="text-surface-ink/80 mt-1">
-                      Estações CAD/CAM, filamentos técnicos, resinas e acabamento.
-                    </p>
-                  </div>
-                </div>
+                <p className="text-sm text-brand-light leading-relaxed">
+                  O laboratório é dividido em zonas dedicadas de{' '}
+                  <strong className="text-white">Ferramentas & EPIs</strong>,{' '}
+                  <strong className="text-white">Eletrônica & Materiais</strong> e{' '}
+                  <strong className="text-white">Modelagem CAD & Fabricação Digital</strong>,
+                  garantindo rastreabilidade de insumos e segurança operacional em todas as bancadas.
+                </p>
               </div>
             </div>
 
-            {/* Coluna Direita: Mosaico Harmônico de Slots de Imagens (Bento Grid com suporte a foto customizada) */}
+            {/* Coluna Direita: Mosaico Harmônico de 4 Slots de Imagens */}
             <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-5">
-              {DEFAULT_ABOUT_SLOTS.map((slot, index) => {
+              {DEFAULT_ABOUT_SLOTS.map((slot) => {
                 const imgSrc = customSlotImages[slot.id] || slot.defaultUrl;
                 return (
                   <div
                     key={slot.id}
                     onMouseEnter={playHover}
-                    className={`group relative rounded-2xl overflow-hidden border-[2.5px] border-surface-ink shadow-neo-lg bg-arcade-bg flex flex-col justify-between p-5 ${slot.spanClass}`}
+                    className={`group relative rounded-2xl overflow-hidden border border-surface-ink/20 shadow-neo bg-arcade-bg flex flex-col justify-between p-5 ${slot.spanClass}`}
                   >
                     <img
                       src={imgSrc}
                       alt={slot.title}
-                      className="absolute inset-0 w-full h-full object-cover opacity-75 group-hover:scale-105 group-hover:opacity-65 transition-all duration-500"
+                      className="absolute inset-0 w-full h-full object-cover opacity-80 group-hover:scale-105 transition-transform duration-500"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#0A0E1A] via-[#0A0E1A]/45 to-transparent" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#0A0E1A]/95 via-[#0A0E1A]/40 to-transparent" />
 
-                    {/* Topo do Slot: Etiqueta + Botão para personalizar foto do slot */}
                     <div className="relative z-10 flex items-center justify-between gap-2">
-                      <span className="px-2.5 py-1 rounded-lg bg-brand/95 text-lime border border-surface-ink font-pixel text-[8px] uppercase shadow-neo-sm">
-                        SLOT 0{index + 1} · {slot.tag}
+                      <span className="px-2.5 py-1 rounded-md bg-brand/90 text-white font-body font-bold text-[11px] uppercase tracking-wider">
+                        {slot.tag}
                       </span>
 
                       <label
-                        title="Clique para enviar uma foto real do laboratório para este slot"
-                        className="px-2.5 py-1 rounded-lg bg-white/90 hover:bg-accent text-surface-ink border border-surface-ink font-display font-bold text-[11px] uppercase inline-flex items-center gap-1.5 cursor-pointer shadow-neo-sm transition-colors"
+                        title="Substituir imagem deste slot"
+                        className="opacity-0 group-hover:opacity-100 focus-within:opacity-100 px-2.5 py-1 rounded-md bg-white/95 hover:bg-accent text-surface-ink font-body font-bold text-xs inline-flex items-center gap-1.5 cursor-pointer transition-all"
                       >
                         <Camera className="w-3.5 h-3.5" />
-                        <span>Trocar Foto</span>
+                        <span>Alterar foto</span>
                         <input
                           type="file"
                           accept="image/*"
@@ -474,9 +506,8 @@ export const HomePage: React.FC = () => {
                       </label>
                     </div>
 
-                    {/* Base do Slot: Título e Legenda */}
                     <div className="relative z-10 space-y-1">
-                      <h3 className="font-display font-bold text-white text-lg sm:text-xl uppercase tracking-wide drop-shadow">
+                      <h3 className="font-display font-bold text-white text-base sm:text-lg leading-snug">
                         {slot.title}
                       </h3>
                       <p className="text-xs sm:text-sm text-gray-200 leading-snug max-w-xl">
@@ -491,18 +522,22 @@ export const HomePage: React.FC = () => {
         </div>
       </section>
 
-      {/* 2. CATÁLOGO DE SERVIÇOS + CARROSSEL "RECURSOS DISPONÍVEIS" (Fiel às Imagens 2 e 4) */}
-      <section className="bg-scanlines-light py-16 border-b-2 border-surface-ink/10">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 space-y-16">
+      {/* 3. CATÁLOGO DE SERVIÇOS + CARROSSEL SPOTLIGHT DE RECURSOS DISPONÍVEIS */}
+      <section className="bg-scanlines-light py-20 border-b border-surface-ink/10">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 space-y-20">
           {/* Bloco Catálogo de Serviços */}
           <div>
-            <div className="text-center mb-10">
-              <p className="font-pixel text-brand text-[10px] sm:text-xs tracking-[0.2em] uppercase">
-                SERVIÇOS PRESTADOS
+            <div className="text-center max-w-2xl mx-auto mb-12">
+              <p className="font-body font-bold text-brand text-xs tracking-[0.2em] uppercase">
+                Serviços Técnicos Oferecidos
               </p>
-              <h2 className="font-display font-bold text-brand text-3xl sm:text-5xl uppercase tracking-tight mt-2">
-                CATÁLOGO DE SERVIÇOS
+              <h2 className="font-display font-bold text-brand text-3xl sm:text-4xl uppercase tracking-tight mt-1.5">
+                Catálogo de Serviços
               </h2>
+              <p className="text-surface-ink/75 text-base mt-2">
+                Apoio técnico especializado desde a preparação do arquivo digital até a confecção
+                física do protótipo.
+              </p>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -510,18 +545,16 @@ export const HomePage: React.FC = () => {
                 <div
                   key={srv.id}
                   onMouseEnter={playHover}
-                  className="card-scanlines-white rounded-[14px] border-[2.5px] border-surface-ink shadow-neo-lg p-7 flex flex-col justify-between hover:-translate-y-1 transition-transform"
+                  className="card-scanlines-white rounded-2xl border border-surface-ink/15 shadow-neo p-7 flex flex-col justify-between hover:-translate-y-1 transition-transform"
                 >
                   <div>
-                    <div className="w-12 h-12 rounded-xl flex items-center justify-center mb-5 text-2xl">
-                      {srv.icon === 'cube' && <span aria-hidden="true">🧊</span>}
-                      {srv.icon === 'bolt' && <span aria-hidden="true">⚡</span>}
-                      {srv.icon === 'flame' && <span aria-hidden="true">🔥</span>}
+                    <div className="w-12 h-12 rounded-xl bg-brand/10 flex items-center justify-center mb-5">
+                      {renderServiceIcon(srv.icon)}
                     </div>
-                    <h3 className="font-pixel text-brand text-xs sm:text-sm tracking-wide uppercase leading-relaxed">
+                    <h3 className="font-display font-bold text-brand text-base uppercase tracking-wide">
                       {srv.title}
                     </h3>
-                    <p className="text-gray-600 text-base mt-3 leading-relaxed font-medium">
+                    <p className="text-surface-ink/80 text-base mt-2.5 leading-relaxed">
                       {srv.description}
                     </p>
                   </div>
@@ -530,7 +563,7 @@ export const HomePage: React.FC = () => {
             </div>
           </div>
 
-          {/* Bloco MÃO NA MASSA — RECURSOS DISPONÍVEIS (Carrossel contínuo que para no hover e acende o item quando o mouse chega perto) */}
+          {/* Bloco Carrossel Contínuo Spotlight — RECURSOS DISPONÍVEIS */}
           <div
             onMouseEnter={() => setIsPaused(true)}
             onMouseLeave={() => {
@@ -541,39 +574,38 @@ export const HomePage: React.FC = () => {
           >
             <div className="mb-8 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
               <div>
-                <p className="font-pixel text-brand text-[10px] sm:text-xs tracking-[0.16em] uppercase">
-                  MÃO NA MASSA
+                <p className="font-body font-bold text-brand text-xs tracking-[0.2em] uppercase">
+                  Infraestrutura de Bancada
                 </p>
-                <h2 className="font-display font-bold text-brand text-3xl sm:text-5xl uppercase tracking-tight mt-1">
-                  RECURSOS DISPONÍVEIS
+                <h2 className="font-display font-bold text-brand text-3xl sm:text-4xl uppercase tracking-tight mt-1">
+                  Recursos Disponíveis
                 </h2>
-                <p className="text-gray-600 text-base sm:text-lg mt-1 font-medium">
-                  Aproxime o mouse para pausar o carrossel e acender o equipamento desejado. ✨
+                <p className="text-surface-ink/75 text-base mt-1">
+                  Aproxime o cursor para pausar a rolagem automática e iluminar as especificações
+                  de cada equipamento.
                 </p>
               </div>
               <span
-                className={`self-start sm:self-auto px-3 py-1.5 rounded-lg border-2 border-surface-ink font-pixel text-[8px] uppercase transition-colors ${
+                className={`self-start sm:self-auto px-3.5 py-1.5 rounded-lg border font-body font-bold text-xs uppercase tracking-wider transition-colors ${
                   isPaused
-                    ? 'bg-accent text-surface-ink shadow-neo-sm'
-                    : 'bg-white text-brand'
+                    ? 'bg-accent text-surface-ink border-surface-ink/30'
+                    : 'bg-surface-light text-brand border-brand/20'
                 }`}
               >
-                {isPaused ? '⏸ CARROSSEL PAUSADO' : '▶ ROLAGEM AUTOMÁTICA'}
+                {isPaused ? 'Carrossel Pausado' : 'Rolagem Automática'}
               </span>
             </div>
 
             <div className="relative flex items-center">
-              {/* Seta quadrada amarela esquerda */}
               <button
                 type="button"
                 onClick={handlePrevCarousel}
                 aria-label="Recurso anterior"
-                className="absolute -left-2 sm:-left-4 z-30 w-11 h-11 rounded-[8px] bg-accent hover:bg-accent-hover text-surface-ink border-2 border-surface-ink shadow-neo flex items-center justify-center active:translate-y-0.5 transition-all"
+                className="absolute -left-2 sm:-left-4 z-30 w-10 h-10 rounded-lg bg-accent hover:bg-accent-hover text-surface-ink border border-surface-ink/30 shadow-neo-sm flex items-center justify-center transition-all"
               >
-                <ChevronLeft className="w-6 h-6 stroke-[2.8]" />
+                <ChevronLeft className="w-5 h-5 stroke-[2.5]" />
               </button>
 
-              {/* Pista do Carrossel Contínuo */}
               <div
                 ref={carouselTrackRef}
                 className="w-full flex items-stretch gap-6 overflow-x-hidden py-4 px-3 sm:px-6 select-none"
@@ -590,79 +622,74 @@ export const HomePage: React.FC = () => {
                         setHoveredCardKey(cardKey);
                       }}
                       onMouseLeave={() => setHoveredCardKey(null)}
-                      className={`group relative shrink-0 w-[300px] sm:w-[350px] h-[380px] sm:h-[400px] rounded-[18px] overflow-hidden border-[3px] bg-arcade-bg flex flex-col justify-end p-6 cursor-pointer transition-all duration-300 ${
+                      className={`group relative shrink-0 w-[300px] sm:w-[350px] h-[380px] sm:h-[400px] rounded-2xl overflow-hidden border-2 bg-arcade-bg flex flex-col justify-end p-6 cursor-pointer transition-all duration-300 ${
                         isLit
-                          ? 'border-accent shadow-[0_0_32px_rgba(253,186,90,0.55),6px_6px_0px_#3A3A3A] -translate-y-2 scale-[1.02] brightness-110 z-20'
-                          : 'border-surface-ink shadow-neo-lg brightness-[0.55] saturate-75 hover:brightness-105'
+                          ? 'border-accent shadow-[0_0_28px_rgba(253,186,90,0.45)] -translate-y-1.5 scale-[1.01] brightness-105 z-20'
+                          : 'border-surface-ink/40 shadow-neo brightness-[0.55] saturate-75'
                       }`}
                     >
-                      {/* Imagem de fundo: escura/sombreada em repouso, acende com brilho total ao aproximar o mouse */}
                       <img
                         src={mac.image_url}
                         alt={mac.name}
                         className={`absolute inset-0 w-full h-full object-cover transition-all duration-500 ${
                           isLit
-                            ? 'opacity-100 scale-105 brightness-110 saturate-110'
+                            ? 'opacity-100 scale-105 brightness-105 saturate-105'
                             : 'opacity-35 scale-100 brightness-50'
                         }`}
                       />
 
-                      {/* Camada de sombra escura que clareia quando o mouse chega perto */}
                       <div
                         className={`absolute inset-0 transition-opacity duration-300 ${
                           isLit
-                            ? 'bg-gradient-to-t from-[#060913]/95 via-[#060913]/35 to-transparent opacity-90'
+                            ? 'bg-gradient-to-t from-[#060913]/95 via-[#060913]/40 to-transparent opacity-95'
                             : 'bg-gradient-to-t from-[#03050A] via-[#050811]/85 to-[#050811]/70 opacity-100'
                         }`}
                       />
 
-                      {/* Halo de luz no topo quando aceso */}
                       {isLit && (
-                        <div className="pointer-events-none absolute -top-16 left-1/2 -translate-x-1/2 w-60 h-32 rounded-full bg-accent/30 blur-2xl" />
+                        <div className="pointer-events-none absolute -top-16 left-1/2 -translate-x-1/2 w-56 h-28 rounded-full bg-accent/25 blur-2xl" />
                       )}
 
-                      {/* Status pill no canto superior direito */}
                       <div className="absolute top-4 right-4 z-10">
                         <span
-                          className={`px-2.5 py-1 rounded font-pixel text-[8px] uppercase border transition-transform ${
+                          className={`px-2.5 py-1 rounded-md font-body font-bold text-xs uppercase ${
                             mac.status === 'DISPONIVEL'
-                              ? 'bg-lime text-surface-ink border-surface-ink'
+                              ? 'bg-lime text-surface-ink'
                               : mac.status === 'EM_USO'
-                              ? 'bg-accent text-surface-ink border-surface-ink'
-                              : 'bg-red-500 text-white border-white'
+                              ? 'bg-accent text-surface-ink'
+                              : 'bg-red-600 text-white'
                           }`}
                         >
                           {mac.status === 'DISPONIVEL'
-                            ? 'DISPONÍVEL'
+                            ? 'Disponível'
                             : mac.status === 'EM_USO'
-                            ? 'EM USO'
-                            : 'MANUTENÇÃO'}
+                            ? 'Em Uso'
+                            : 'Manutenção'}
                         </span>
                       </div>
 
-                      <div className="relative z-10 space-y-3">
-                        {/* Ícone em quadradinho azul com borda amarela que brilha quando aceso */}
+                      <div className="relative z-10 space-y-2.5">
                         <div
-                          className={`w-11 h-11 rounded-[10px] border-2 flex items-center justify-center transition-all duration-300 ${
+                          className={`w-10 h-10 rounded-xl border flex items-center justify-center transition-all duration-300 ${
                             isLit
-                              ? 'bg-accent text-surface-ink border-white shadow-[0_0_16px_rgba(253,186,90,0.8)] scale-110'
-                              : 'bg-brand text-white border-accent shadow-neo-sm'
+                              ? 'bg-accent text-surface-ink border-white scale-105'
+                              : 'bg-brand text-white border-accent/60'
                           }`}
                         >
                           {renderMachineIcon(mac.icon_type)}
                         </div>
 
                         <h3
-                          className={`font-pixel text-sm sm:text-base tracking-wide uppercase transition-colors ${
-                            isLit ? 'text-white drop-shadow-[0_2px_8px_rgba(253,186,90,0.6)]' : 'text-accent'
+                          className={`font-display font-bold text-base uppercase tracking-wide transition-colors ${
+                            isLit ? 'text-white' : 'text-accent'
                           }`}
                         >
                           {mac.name}
                         </h3>
 
                         <p
-                          className={`text-sm sm:text-base leading-snug transition-colors ${
-                            isLit ? 'text-white font-medium' : 'text-gray-300'
+                          className={`text-sm leading-snug transition-colors ${
+                            isLit ? 'text-white' : 'text-gray-300'
                           }`}
                         >
                           {mac.short_desc}
@@ -681,105 +708,96 @@ export const HomePage: React.FC = () => {
                 })}
               </div>
 
-              {/* Seta quadrada amarela direita */}
               <button
                 type="button"
                 onClick={handleNextCarousel}
                 aria-label="Próximo recurso"
-                className="absolute -right-2 sm:-right-4 z-30 w-11 h-11 rounded-[8px] bg-accent hover:bg-accent-hover text-surface-ink border-2 border-surface-ink shadow-neo flex items-center justify-center active:translate-y-0.5 transition-all"
+                className="absolute -right-2 sm:-right-4 z-30 w-10 h-10 rounded-lg bg-accent hover:bg-accent-hover text-surface-ink border border-surface-ink/30 shadow-neo-sm flex items-center justify-center transition-all"
               >
-                <ChevronRight className="w-6 h-6 stroke-[2.8]" />
+                <ChevronRight className="w-5 h-5 stroke-[2.5]" />
               </button>
             </div>
           </div>
         </div>
       </section>
 
-      {/* 3. QUEM PODE USAR NOSSO ESPAÇO? + PERFIS DO SITE (Fiel à Imagem 3) */}
-      <section className="bg-royal-dots text-white py-20 border-b-4 border-accent">
+      {/* 4. QUEM PODE USAR NOSSO ESPAÇO? */}
+      <section className="bg-royal-dots text-white py-20 border-b-2 border-accent">
         <div className="max-w-6xl mx-auto px-4 sm:px-6">
           <div className="text-center mb-12">
-            <p className="font-display font-bold text-accent text-sm tracking-[0.22em] uppercase">
-              ACESSO AO LABORATÓRIO
+            <p className="font-body font-bold text-accent text-xs tracking-[0.22em] uppercase">
+              Modalidades de Acesso
             </p>
-            <h2 className="font-display font-bold text-white text-3xl sm:text-5xl uppercase tracking-tight mt-2">
-              QUEM PODE USAR NOSSO ESPAÇO?
+            <h2 className="font-display font-bold text-white text-3xl sm:text-4xl uppercase tracking-tight mt-2">
+              Quem Pode Utilizar o LabMaker?
             </h2>
           </div>
 
-          {/* Os 2 cards principais idênticos à referência 3 */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-7">
-            <div className="rounded-[22px] bg-[#243CE0]/80 border border-white/20 p-8 sm:p-9 shadow-xl backdrop-blur-sm">
-              <div className="w-12 h-12 rounded-[14px] bg-accent text-surface-ink flex items-center justify-center mb-6 shadow-neo-sm">
-                <GraduationCap className="w-6 h-6 stroke-[2.2]" />
+            <div className="rounded-2xl bg-brand-dark/65 border border-white/20 p-8 shadow-lg backdrop-blur-sm space-y-3">
+              <div className="w-11 h-11 rounded-xl bg-accent text-surface-ink flex items-center justify-center">
+                <GraduationCap className="w-6 h-6" />
               </div>
-              <h3 className="font-display font-bold text-white text-xl sm:text-2xl uppercase tracking-wide">
-                SERVIDORES E ESTUDANTES
+              <h3 className="font-display font-bold text-white text-xl uppercase tracking-wide">
+                Estudantes e Servidores do IFES
               </h3>
-              <p className="text-brand-light text-base sm:text-lg mt-2.5 leading-relaxed">
-                Do campus, seja para uso em projetos de extensão, pesquisa ou ensino.
+              <p className="text-brand-light text-base leading-relaxed">
+                Acesso completo mediante cadastro institucional para reserva de equipamentos, uso
+                das bancadas de eletrônica, solicitação de empréstimo de kits embarcados e execução
+                de projetos de ensino, pesquisa ou extensão.
               </p>
+              <ul className="space-y-1.5 pt-2 text-sm text-white/90">
+                <li className="flex items-center gap-2">
+                  <CheckCircle2 className="w-4 h-4 text-lime shrink-0" />
+                  <span>Reserva online de máquinas e bancadas</span>
+                </li>
+                <li className="flex items-center gap-2">
+                  <CheckCircle2 className="w-4 h-4 text-lime shrink-0" />
+                  <span>Empréstimo de ferramentas e kits microcontrolados</span>
+                </li>
+              </ul>
             </div>
 
-            <div className="rounded-[22px] bg-[#243CE0]/80 border border-white/20 p-8 sm:p-9 shadow-xl backdrop-blur-sm">
-              <div className="w-12 h-12 rounded-[14px] bg-[#C5F89A] text-surface-ink flex items-center justify-center mb-6 shadow-neo-sm">
-                <Building2 className="w-6 h-6 stroke-[2.2]" />
+            <div className="rounded-2xl bg-brand-dark/65 border border-white/20 p-8 shadow-lg backdrop-blur-sm space-y-3">
+              <div className="w-11 h-11 rounded-xl bg-lime text-surface-ink flex items-center justify-center">
+                <Building2 className="w-6 h-6" />
               </div>
-              <h3 className="font-display font-bold text-white text-xl sm:text-2xl uppercase tracking-wide">
-                COMUNIDADE EXTERNA
+              <h3 className="font-display font-bold text-white text-xl uppercase tracking-wide">
+                Comunidade Externa, Escolas e Empresas
               </h3>
-              <p className="text-brand-light text-base sm:text-lg mt-2.5 leading-relaxed">
-                Empresas e indivíduos que precisem dos recursos do LabMaker podem agendar uma visita e
-                negociar os termos de uso.
+              <p className="text-brand-light text-base leading-relaxed">
+                Escolas públicas, startups, incubadas e profissionais externos podem agendar visitas
+                técnicas, propor projetos de extensão cooperados ou validar protótipos junto à
+                coordenação do laboratório.
               </p>
-            </div>
-          </div>
-
-          {/* Explicação detalhada dos 3 Perfis da Plataforma ("Quem pode usar o site") */}
-          <div className="mt-10 grid grid-cols-1 md:grid-cols-3 gap-4">
-            <div className="rounded-2xl bg-brand-dark/80 border border-lime/40 p-5">
-              <span className="inline-block px-2.5 py-1 rounded bg-lime text-surface-ink font-pixel text-[8px]">
-                1. VISITANTE
-              </span>
-              <p className="text-sm text-brand-light mt-2.5">
-                Explora catálogo de máquinas, serviços, galeria de projetos, tutoriais, equipe,
-                agenda em modo leitura e realiza o Check-in presencial.
-              </p>
-            </div>
-
-            <div className="rounded-2xl bg-brand-dark/80 border border-accent/50 p-5">
-              <span className="inline-block px-2.5 py-1 rounded bg-accent text-surface-ink font-pixel text-[8px]">
-                2. ALUNO / SERVIDOR
-              </span>
-              <p className="text-sm text-brand-light mt-2.5">
-                Desbloqueia as abas com cadeado: Quadro Kanban de Tarefas, Reserva de Máquinas,
-                Empréstimos, Reposição de Materiais e o jogo MakerLab Quest.
-              </p>
-            </div>
-
-            <div className="rounded-2xl bg-brand-dark/80 border border-arcade-cyan/50 p-5">
-              <span className="inline-block px-2.5 py-1 rounded bg-arcade-cyan text-surface-ink font-pixel text-[8px]">
-                3. ADMINISTRADOR
-              </span>
-              <p className="text-sm text-brand-light mt-2.5">
-                Acessa o Painel Admin: aprova ou bloqueia horários, gerencia estoque e máquinas
-                (CRUD), modera projetos, edita o site e exporta relatórios CSV.
-              </p>
+              <ul className="space-y-1.5 pt-2 text-sm text-white/90">
+                <li className="flex items-center gap-2">
+                  <CheckCircle2 className="w-4 h-4 text-accent shrink-0" />
+                  <span>Visitas guiadas e oficinas de capacitação tecnológica</span>
+                </li>
+                <li className="flex items-center gap-2">
+                  <CheckCircle2 className="w-4 h-4 text-accent shrink-0" />
+                  <span>Parcerias institucionais de pesquisa e prototipagem</span>
+                </li>
+              </ul>
             </div>
           </div>
         </div>
       </section>
 
-      {/* 5. CONHEÇA A NOSSA EQUIPE DO LABMAKER (Tema Escuro #0A0E1A fiel à Imagem 5) */}
-      <section id="equipe" className="scroll-mt-20 bg-arcade-bg text-white py-20 border-b-4 border-accent">
+      {/* 5. EQUIPE COORDENADORA E PESQUISADORES */}
+      <section id="equipe" className="scroll-mt-20 bg-arcade-bg text-white py-20 border-b-2 border-accent">
         <div className="max-w-7xl mx-auto px-4 sm:px-6">
           <div className="text-center mb-12">
-            <h2 className="font-display font-bold text-3xl sm:text-5xl uppercase tracking-tight">
-              CONHEÇA A NOSSA <span className="text-arcade-cyan">EQUIPE</span> DO LABMAKER
+            <p className="font-body font-bold text-arcade-cyan text-xs tracking-[0.2em] uppercase">
+              Corpo Docente & Gestão Técnica
+            </p>
+            <h2 className="font-display font-bold text-3xl sm:text-4xl uppercase tracking-tight mt-1.5">
+              Nossa <span className="text-arcade-cyan">Equipe</span> no Campus Serra
             </h2>
-            <p className="text-gray-400 text-sm sm:text-base mt-2.5 max-w-2xl mx-auto">
-              Você aprenderá com pesquisadores e docentes dedicados à inovação e tecnologia no IFES
-              Serra.
+            <p className="text-gray-400 text-base mt-2.5 max-w-2xl mx-auto">
+              Docentes e pesquisadores dedicados à orientação de projetos, manutenção da
+              infraestrutura e fomento à inovação tecnológica.
             </p>
           </div>
 
@@ -788,9 +806,9 @@ export const HomePage: React.FC = () => {
               <article
                 key={member.id}
                 onMouseEnter={playHover}
-                className={`group relative h-[380px] rounded-[16px] overflow-hidden flex flex-col justify-end p-5 transition-transform duration-300 hover:-translate-y-1.5 ${
+                className={`group relative h-[360px] rounded-2xl overflow-hidden flex flex-col justify-end p-5 transition-transform duration-300 hover:-translate-y-1 ${
                   member.isLead
-                    ? 'border-[2.5px] border-accent shadow-[0_0_24px_rgba(253,185,78,0.25)]'
+                    ? 'border-2 border-accent shadow-neo-yellow'
                     : 'border border-white/15 bg-[#121829]'
                 }`}
               >
@@ -801,13 +819,13 @@ export const HomePage: React.FC = () => {
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#070A12] via-[#070A12]/65 to-transparent" />
 
-                <div className="relative z-10 space-y-2">
+                <div className="relative z-10 space-y-1.5">
                   {member.badge && (
-                    <span className="inline-block w-full text-center py-1 px-2 rounded-[4px] bg-accent text-surface-ink font-pixel text-[8px] tracking-widest uppercase">
+                    <span className="inline-block py-0.5 px-2.5 rounded bg-accent text-surface-ink font-display font-bold text-[10px] tracking-wider uppercase">
                       {member.badge}
                     </span>
                   )}
-                  <h3 className="font-pixel text-white text-xs sm:text-[13px] leading-snug uppercase">
+                  <h3 className="font-display font-bold text-white text-sm leading-snug uppercase">
                     {member.name}
                   </h3>
                   <p className="text-xs text-gray-300 leading-snug">{member.role}</p>
@@ -818,25 +836,25 @@ export const HomePage: React.FC = () => {
         </div>
       </section>
 
-      {/* 6. PERGUNTAS FREQUENTES (Acordeão) + LOCAL E CONTATO RÁPIDO */}
+      {/* 6. PERGUNTAS FREQUENTES (FAQ) & LOCALIZAÇÃO OFICIAL */}
       <section id="faq" className="scroll-mt-20 bg-scanlines-light py-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-12">
           {/* Coluna FAQ */}
           <div className="lg:col-span-7">
-            <p className="font-pixel text-brand text-[10px] uppercase tracking-widest">
-              TIRE SUAS DÚVIDAS
+            <p className="font-body font-bold text-brand text-xs uppercase tracking-[0.2em]">
+              Orientações de Uso
             </p>
-            <h2 className="font-display font-bold text-brand text-3xl sm:text-4xl uppercase mt-1 mb-6">
-              PERGUNTAS FREQUENTES (FAQ)
+            <h2 className="font-display font-bold text-brand text-3xl uppercase mt-1 mb-6">
+              Perguntas Frequentes
             </h2>
 
-            <div className="space-y-3.5">
+            <div className="space-y-3">
               {faq.map((item, idx) => {
                 const isOpen = openFaq === idx;
                 return (
                   <div
                     key={idx}
-                    className="bg-white rounded-xl border-2 border-surface-ink shadow-neo overflow-hidden"
+                    className="bg-surface-light rounded-xl border border-surface-ink/15 shadow-sm overflow-hidden"
                   >
                     <button
                       type="button"
@@ -845,7 +863,7 @@ export const HomePage: React.FC = () => {
                         setOpenFaq(isOpen ? null : idx);
                       }}
                       aria-expanded={isOpen}
-                      className="w-full px-5 py-4 text-left flex items-center justify-between gap-4 font-display font-bold text-base sm:text-lg text-surface-ink hover:bg-brand-light/20 transition-colors"
+                      className="w-full px-5 py-4 text-left flex items-center justify-between gap-4 font-body font-bold text-base sm:text-lg text-surface-ink hover:bg-brand/5 transition-colors"
                     >
                       <span>{item.q}</span>
                       <ChevronDown
@@ -855,7 +873,7 @@ export const HomePage: React.FC = () => {
                       />
                     </button>
                     {isOpen && (
-                      <div className="px-5 pb-5 pt-1 text-gray-700 text-sm sm:text-base border-t border-gray-100 leading-relaxed">
+                      <div className="px-5 pb-5 pt-2 text-surface-ink/80 text-sm sm:text-base border-t border-gray-100 leading-relaxed">
                         {item.a}
                       </div>
                     )}
@@ -865,79 +883,80 @@ export const HomePage: React.FC = () => {
             </div>
           </div>
 
-          {/* Coluna Local do Laboratório e Contato */}
+          {/* Coluna Localização e Contato Institucional */}
           <div className="lg:col-span-5">
-            <div className="bg-white rounded-2xl border-2 border-surface-ink shadow-neo-lg overflow-hidden">
-              <div className="bg-brand px-6 py-4 border-b-2 border-surface-ink flex items-center justify-between">
+            <div className="bg-surface-light rounded-2xl border border-surface-ink/15 shadow-neo overflow-hidden">
+              <div className="bg-brand px-6 py-5 border-b-2 border-accent flex items-center justify-between">
                 <div>
-                  <span className="font-pixel text-accent text-[9px] uppercase">ONDE ESTAMOS</span>
-                  <h3 className="font-display font-bold text-white text-xl uppercase mt-0.5">
-                    LOCAL & CONTATO DO LABMAKER
+                  <span className="font-body font-bold text-accent text-xs uppercase tracking-widest">
+                    Atendimento Presencial
+                  </span>
+                  <h3 className="font-display font-bold text-white text-lg uppercase mt-0.5">
+                    Localização & Contato
                   </h3>
                 </div>
                 <MapPin className="w-6 h-6 text-accent" />
               </div>
 
-              <div className="p-6 space-y-4">
-                <div className="flex items-start gap-3">
+              <div className="p-6 space-y-5">
+                <div className="flex items-start gap-3.5">
                   <MapPin className="w-5 h-5 text-brand shrink-0 mt-0.5" />
                   <div>
-                    <p className="font-display font-bold uppercase text-sm text-brand">
-                      ENDEREÇO NO CAMPUS
+                    <p className="font-display font-bold uppercase text-xs text-brand">
+                      Unidade & Sala
                     </p>
-                    <p className="text-sm text-gray-700">
-                      {about?.locationRoom || 'Bloco C · Sala 104 (Térreo) — IFES Campus Serra'}
+                    <p className="text-sm font-semibold text-surface-ink mt-0.5">
+                      {about?.locationRoom || 'Bloco 8 · Térreo — IFES Campus Serra'}
                     </p>
-                    <p className="text-xs text-gray-500 mt-0.5">
-                      {about?.address || 'Rodovia ES-010, Km 6,5 — Manguinhos, Serra - ES'}
+                    <p className="text-xs text-surface-ink/70 mt-0.5">
+                      {about?.address ||
+                        'Rodovia ES-010, Km 6,5 — Manguinhos, Serra - ES, CEP 29173-087'}
                     </p>
                   </div>
                 </div>
 
-                <div className="flex items-start gap-3">
+                <div className="flex items-start gap-3.5">
                   <Clock className="w-5 h-5 text-brand shrink-0 mt-0.5" />
                   <div>
-                    <p className="font-display font-bold uppercase text-sm text-brand">
-                      HORÁRIO DE FUNCIONAMENTO
+                    <p className="font-display font-bold uppercase text-xs text-brand">
+                      Horário de Funcionamento
                     </p>
-                    <p className="text-sm text-gray-700">
-                      {about?.hours || 'Segunda a Sexta · 08h00 às 21h00'}
+                    <p className="text-sm font-semibold text-surface-ink mt-0.5">
+                      {about?.hours ||
+                        'Segunda a Sexta · Consulte os turnos disponíveis na agenda'}
                     </p>
                   </div>
                 </div>
 
-                <div className="flex items-start gap-3">
+                <div className="flex items-start gap-3.5">
                   <Mail className="w-5 h-5 text-brand shrink-0 mt-0.5" />
                   <div>
-                    <p className="font-display font-bold uppercase text-sm text-brand">
-                      E-MAIL OFICIAL & ATENDIMENTO
+                    <p className="font-display font-bold uppercase text-xs text-brand">
+                      E-mail Institucional
                     </p>
                     <a
                       href={`mailto:${about?.email || 'labmaker.serra@ifes.edu.br'}`}
-                      className="text-sm font-semibold text-brand hover:underline"
+                      className="text-sm font-semibold text-brand hover:underline mt-0.5 inline-block"
                     >
                       {about?.email || 'labmaker.serra@ifes.edu.br'}
                     </a>
-                    <p className="text-xs text-gray-500 mt-0.5">
-                      {about?.phone || '(27) 3348-9200 · Ramal 9245'}
-                    </p>
                   </div>
                 </div>
 
-                <div className="pt-2 flex flex-wrap gap-3">
+                <div className="pt-2 grid grid-cols-2 gap-3">
                   <Link
                     to="/local"
                     onClick={playClick}
-                    className="flex-1 text-center py-3 px-4 rounded-xl bg-brand hover:bg-brand-dark text-white font-display font-bold uppercase text-sm border-2 border-surface-ink shadow-neo-sm transition-all"
+                    className="text-center py-3 px-4 rounded-xl bg-brand hover:bg-brand-dark text-white font-display font-bold uppercase text-xs tracking-wider transition-all"
                   >
-                    VER MAPA DETALHADO
+                    Mapa do Campus
                   </Link>
                   <Link
-                    to="/acesso"
+                    to="/equipamentos#agenda"
                     onClick={playClick}
-                    className="flex-1 text-center py-3 px-4 rounded-xl bg-accent hover:bg-accent-hover text-surface-ink font-display font-bold uppercase text-sm border-2 border-surface-ink shadow-neo-sm transition-all"
+                    className="text-center py-3 px-4 rounded-xl bg-accent hover:bg-accent-hover text-surface-ink font-display font-bold uppercase text-xs tracking-wider transition-all"
                   >
-                    FAZER CHECK-IN
+                    Ver Agenda
                   </Link>
                 </div>
               </div>

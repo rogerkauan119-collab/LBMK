@@ -12,6 +12,7 @@ import {
   CheckCircle2,
   Clock,
   ShieldAlert,
+  Box,
 } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 
@@ -80,23 +81,27 @@ export const MachinesPage: React.FC = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 py-12 space-y-16">
         {/* 1. Catálogo de Serviços Prestados */}
         <div id="servicos" className="scroll-mt-24">
-          <p className="font-pixel text-brand text-[10px] uppercase">SERVIÇOS PRESTADOS</p>
+          <p className="font-body font-bold text-brand text-xs uppercase tracking-[0.2em]">
+            Serviços Técnicos Oferecidos
+          </p>
           <h2 className="font-display font-bold text-brand text-2xl sm:text-4xl uppercase mt-1 mb-6">
-            CATÁLOGO DE SERVIÇOS TÉCNICOS
+            Catálogo de Serviços Técnicos
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {services.map((srv) => (
               <div
                 key={srv.id}
-                className="card-scanlines-white rounded-2xl border-2 border-surface-ink shadow-neo p-6 space-y-3"
+                className="card-scanlines-white rounded-2xl border border-surface-ink/15 shadow-neo p-6 space-y-3 hover:-translate-y-1 transition-transform"
               >
-                <div className="text-2xl">
-                  {srv.icon === 'cube' && '🧊'}
-                  {srv.icon === 'bolt' && '⚡'}
-                  {srv.icon === 'flame' && '🔥'}
+                <div className="w-12 h-12 rounded-xl bg-brand/10 flex items-center justify-center">
+                  {srv.icon === 'cube' && <Box className="w-6 h-6 text-brand" />}
+                  {srv.icon === 'bolt' && <Cpu className="w-6 h-6 text-brand" />}
+                  {srv.icon === 'flame' && <Flame className="w-6 h-6 text-brand" />}
                 </div>
-                <h3 className="font-pixel text-brand text-xs sm:text-sm uppercase">{srv.title}</h3>
-                <p className="text-sm text-gray-600 leading-relaxed">{srv.description}</p>
+                <h3 className="font-display font-bold text-brand text-base uppercase tracking-wide">
+                  {srv.title}
+                </h3>
+                <p className="text-sm text-surface-ink/80 leading-relaxed">{srv.description}</p>
               </div>
             ))}
           </div>
@@ -104,9 +109,11 @@ export const MachinesPage: React.FC = () => {
 
         {/* 2. Grade Completa de Máquinas & Bancadas */}
         <div id="maquinas" className="scroll-mt-24">
-          <p className="font-pixel text-brand text-[10px] uppercase">MÃO NA MASSA</p>
+          <p className="font-body font-bold text-brand text-xs uppercase tracking-[0.2em]">
+            Infraestrutura de Bancada
+          </p>
           <h2 className="font-display font-bold text-brand text-2xl sm:text-4xl uppercase mt-1 mb-6">
-            MÁQUINAS & ESTAÇÕES DE PROTOTIPAGEM
+            Máquinas & Estações de Prototipagem
           </h2>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
