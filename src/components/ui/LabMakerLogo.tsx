@@ -8,22 +8,22 @@ interface LabMakerLogoProps {
 
 const SIZE_MAP = {
   sm: {
-    gear: 'w-11 h-11',
-    title: 'text-[17px] sm:text-[19px]',
-    subtitle: 'text-[8.5px] sm:text-[9.5px]',
-    overlap: '-ml-5',
+    gear: 'w-14 h-14',
+    title: 'text-sm sm:text-base',
+    subtitle: 'text-[7.5px] sm:text-[8px]',
+    overlap: '-ml-8 translate-y-[3px]',
   },
   md: {
-    gear: 'w-14 h-14',
-    title: 'text-xl sm:text-2xl',
-    subtitle: 'text-[10px] sm:text-[11px]',
-    overlap: '-ml-6',
+    gear: 'w-20 h-20',
+    title: 'text-lg sm:text-xl',
+    subtitle: 'text-[9.5px] sm:text-[10px]',
+    overlap: '-ml-11 translate-y-1',
   },
   lg: {
-    gear: 'w-20 h-20',
-    title: 'text-3xl sm:text-4xl',
-    subtitle: 'text-xs sm:text-sm',
-    overlap: '-ml-9',
+    gear: 'w-24 h-24',
+    title: 'text-2xl sm:text-3xl',
+    subtitle: 'text-[11px] sm:text-xs',
+    overlap: '-ml-14 translate-y-1.5',
   },
 };
 
@@ -76,15 +76,15 @@ export const LabMakerLogo: React.FC<LabMakerLogoProps> = ({
         </g>
       </svg>
 
-      {/* Tipografia oficial encaixada na abertura direita da engrenagem */}
-      <div className={`flex flex-col leading-none ${s.overlap} relative z-10`}>
+      {/* Tipografia oficial centralizada dentro da abertura da engrenagem */}
+      <div className={`flex flex-col items-center leading-none ${s.overlap} relative z-10`}>
         <span
-          className={`font-display font-extrabold uppercase tracking-[0.06em] ${s.title}`}
+          className={`font-display font-bold uppercase tracking-[0.06em] ${s.title}`}
         >
           LABMAKER
         </span>
         <span
-          className={`font-body font-medium uppercase tracking-[0.14em] mt-0.5 pl-4 opacity-95 ${s.subtitle}`}
+          className={`font-body font-medium uppercase tracking-[0.14em] mt-1 opacity-95 ${s.subtitle}`}
         >
           IMAGINAR E CONSTRUIR
         </span>
