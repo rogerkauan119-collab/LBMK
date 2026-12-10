@@ -53,44 +53,42 @@ interface TechnicalAreaSpec {
   safetyNote: string;
 }
 
+const CAMPUS_IMG = (file: string) => `${import.meta.env.BASE_URL}images/campus/${file}`;
+
 const DEFAULT_ABOUT_SLOTS: AboutImageSlot[] = [
   {
     id: 'slot-1',
-    tag: 'Infraestrutura · Bloco 8',
-    title: 'Parque de Manufatura Aditiva e Prototipagem Rápida',
+    tag: 'Bloco 8 · Núcleo de Inovação',
+    title: 'Sede do LabMaker no IFES Campus Serra',
     caption:
-      'Impressoras 3D FDM de pequeno, médio e grande porte e estações de resina de alta resolução para validação funcional de peças.',
-    defaultUrl:
-      'https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=1000&q=80',
-    spanClass: 'sm:col-span-2 h-56 sm:h-64',
+      'Localizado no térreo do Bloco 8 (Núcleo de Inovação), reunindo manufatura aditiva, corte a laser, eletrônica e prototipagem rápida.',
+    defaultUrl: CAMPUS_IMG('ifes-serra-bloco8.jpg'),
+    spanClass: 'sm:col-span-2 h-60 sm:h-64',
   },
   {
     id: 'slot-2',
-    tag: 'Circuitos & Embarcados',
-    title: 'Confecção de PCIs e Instrumentação',
-    caption: 'Fresagem de precisão em placas cobreadas, soldagem SMD e bancadas de teste.',
-    defaultUrl:
-      'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=700&q=80',
+    tag: 'Modelagem CAD & 3D',
+    title: 'Oficinas Práticas no Campus Serra',
+    caption: 'Aulas e oficinas de modelagem tridimensional, fatiamento e fabricação digital.',
+    defaultUrl: CAMPUS_IMG('labmaker-oficina-02.jpg'),
     spanClass: 'h-48 sm:h-52',
   },
   {
     id: 'slot-3',
-    tag: 'Corte & Usinagem',
-    title: 'Processamento a Laser CO₂ e CNC',
-    caption: 'Corte vetorial e gravação técnica em acrílico, MDF e polímeros de engenharia.',
-    defaultUrl:
-      'https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?auto=format&fit=crop&w=700&q=80',
+    tag: 'Extensão & Formação',
+    title: 'Capacitação em Cultura Maker e IoT',
+    caption: 'Formação prática de professores, estudantes e comunidade em prototipagem e embarcados.',
+    defaultUrl: CAMPUS_IMG('labmaker-capacitacao.jpg'),
     spanClass: 'h-48 sm:h-52',
   },
   {
     id: 'slot-4',
-    tag: 'Ensino, Pesquisa & Extensão',
+    tag: 'IFES Campus Serra',
     title: 'Ambiente Multiusuário e Inovação Aberta',
     caption:
-      'Integração entre projetos acadêmicos, iniciação científica, formação docente e demandas do setor produtivo.',
-    defaultUrl:
-      'https://images.unsplash.com/photo-1581092335397-9583fe92d232?auto=format&fit=crop&w=1000&q=80',
-    spanClass: 'sm:col-span-2 h-48 sm:h-52',
+      'Integração entre cursos técnicos, graduação, iniciação científica e projetos de extensão no Campus Serra.',
+    defaultUrl: CAMPUS_IMG('ifes-serra-fachada.jpg'),
+    spanClass: 'sm:col-span-2 h-52 sm:h-56',
   },
 ];
 
@@ -1279,16 +1277,24 @@ export const HomePage: React.FC = () => {
           {/* Coluna Localização e Contato Institucional */}
           <div className="lg:col-span-5">
             <div className="bg-surface-light rounded-2xl border border-surface-ink/12 shadow-neo overflow-hidden sticky top-28">
-              <div className="bg-brand px-6 py-5 flex items-center justify-between">
-                <div>
-                  <span className="font-semibold text-accent text-xs uppercase tracking-wider">
-                    Atendimento Presencial
-                  </span>
-                  <h3 className="font-display font-bold text-white text-lg mt-0.5">
-                    Localização & Contato
-                  </h3>
+              <div className="relative h-44 overflow-hidden bg-brand-dark">
+                <img
+                  src={CAMPUS_IMG('ifes-serra-bloco8.jpg')}
+                  alt="Entrada do Bloco 8 — Núcleo de Inovação do IFES Campus Serra"
+                  className="w-full h-full object-cover"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-brand-dark/90 via-brand-dark/35 to-transparent" />
+                <div className="absolute bottom-4 left-6 right-6 flex items-end justify-between gap-2">
+                  <div>
+                    <span className="font-semibold text-accent text-xs uppercase tracking-wider">
+                      Atendimento Presencial
+                    </span>
+                    <h3 className="font-display font-bold text-white text-lg mt-0.5">
+                      Localização & Contato
+                    </h3>
+                  </div>
+                  <MapPin className="w-5 h-5 text-accent shrink-0 mb-1" />
                 </div>
-                <MapPin className="w-6 h-6 text-accent" />
               </div>
 
               <div className="p-6 space-y-5">
