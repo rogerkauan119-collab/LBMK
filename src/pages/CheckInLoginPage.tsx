@@ -31,7 +31,6 @@ export const CheckInLoginPage: React.FC = () => {
     resetPassword,
     switchProfileQuick,
     logoutToVisitor,
-    playClick,
   } = useApp();
 
   const navigate = useNavigate();
@@ -77,7 +76,6 @@ export const CheckInLoginPage: React.FC = () => {
   const [showResetPass, setShowResetPass] = useState(false);
 
   const switchMode = (nextMode: AuthMode) => {
-    playClick();
     setFormError(null);
     setFormSuccess(null);
     setMode(nextMode);
@@ -101,7 +99,6 @@ export const CheckInLoginPage: React.FC = () => {
   // Submissão de Login
   const handleLoginSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    playClick();
     setFormError(null);
     setFormSuccess(null);
 
@@ -131,7 +128,6 @@ export const CheckInLoginPage: React.FC = () => {
   // Submissão de Cadastro de Nova Conta
   const handleRegisterSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    playClick();
     setFormError(null);
     setFormSuccess(null);
 
@@ -178,7 +174,6 @@ export const CheckInLoginPage: React.FC = () => {
   // Submissão de Recuperação de Senha
   const handleResetSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    playClick();
     setFormError(null);
     setFormSuccess(null);
 
@@ -264,7 +259,6 @@ export const CheckInLoginPage: React.FC = () => {
               <button
                 type="button"
                 onClick={() => {
-                  playClick();
                   navigate(user.role === 'ADMIN' ? '/admin' : '/aluno');
                 }}
                 className="px-4 py-2.5 rounded-xl bg-brand hover:bg-brand-dark text-white border-2 border-surface-ink shadow-neo-sm font-display font-bold text-xs uppercase flex items-center gap-1.5"
@@ -477,7 +471,6 @@ export const CheckInLoginPage: React.FC = () => {
                     <button
                       type="button"
                       onClick={() => {
-                        playClick();
                         setVisitorType('ALUNO');
                       }}
                       className={`p-3.5 rounded-2xl border-2 text-left transition-all flex items-start gap-3 ${
@@ -512,7 +505,6 @@ export const CheckInLoginPage: React.FC = () => {
                     <button
                       type="button"
                       onClick={() => {
-                        playClick();
                         setVisitorType('VISITANTE');
                       }}
                       className={`p-3.5 rounded-2xl border-2 text-left transition-all flex items-start gap-3 ${

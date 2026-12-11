@@ -39,7 +39,6 @@ export const StudentDashboard: React.FC = () => {
     createLoan,
     createRestock,
     createSuggestion,
-    playClick,
   } = useApp();
 
   const [searchParams] = useSearchParams();
@@ -121,7 +120,6 @@ export const StudentDashboard: React.FC = () => {
 
   const handleAddTask = async (e: React.FormEvent) => {
     e.preventDefault();
-    playClick();
     const ok = await createTask({
       title: newTaskTitle,
       project_name: newTaskProject,
@@ -135,7 +133,6 @@ export const StudentDashboard: React.FC = () => {
 
   const handleBookingSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    playClick();
     const ok = await createBooking({
       machine_id: selectedMachineId,
       date: bookingDate,
@@ -150,7 +147,6 @@ export const StudentDashboard: React.FC = () => {
 
   const handleLoanSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    playClick();
     const ok = await createLoan({
       item_id: selectedItemId,
       quantity: loanQty,
@@ -165,7 +161,6 @@ export const StudentDashboard: React.FC = () => {
 
   const handleRestockSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    playClick();
     const ok = await createRestock({
       material_name: materialName,
       category: materialCategory,
@@ -182,7 +177,6 @@ export const StudentDashboard: React.FC = () => {
 
   const handleSuggestionSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    playClick();
     const ok = await createSuggestion({
       title: sugTitle,
       category: sugCategory,
@@ -223,7 +217,6 @@ export const StudentDashboard: React.FC = () => {
             </div>
             <Link
               to="/quest"
-              onClick={playClick}
               className="px-4 py-2.5 rounded-xl bg-accent hover:bg-accent-hover text-surface-ink font-display font-bold text-xs uppercase flex items-center gap-1.5"
             >
               <Trophy className="w-4 h-4" /> VER PORTAL
@@ -249,7 +242,6 @@ export const StudentDashboard: React.FC = () => {
                 key={tab.id}
                 type="button"
                 onClick={() => {
-                  playClick();
                   setActiveTab(tab.id as StudentTab);
                 }}
                 className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-xl font-display font-bold uppercase text-xs sm:text-sm border-2 transition-all ${
@@ -626,7 +618,6 @@ export const StudentDashboard: React.FC = () => {
                   <button
                     type="button"
                     onClick={() => {
-                      playClick();
                       setBookingType('equipamento');
                     }}
                     className={`py-2.5 px-3 rounded-xl border-2 font-display font-bold uppercase text-xs transition-all ${
@@ -640,7 +631,6 @@ export const StudentDashboard: React.FC = () => {
                   <button
                     type="button"
                     onClick={() => {
-                      playClick();
                       setBookingType('laboratorio');
                     }}
                     className={`py-2.5 px-3 rounded-xl border-2 font-display font-bold uppercase text-xs transition-all ${

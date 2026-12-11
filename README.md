@@ -61,7 +61,7 @@ O design segue integralmente o **Manual de Identidade Visual do LabMaker** (layo
 │   │   └── ui/               # LabMakerLogo (SVG animado), ToastContainer
 │   ├── context/              # AppContext (autenticação, dados, notificações e toasts)
 │   ├── pages/                # Home, Equipamentos, Projetos, Localização, Equipe, Aluno, Admin, Acesso, Quest
-│   ├── services/             # apiClient.ts (estado e dados oficiais) e soundFX.ts
+│   ├── services/             # apiClient.ts (estado e dados oficiais)
 │   └── types/                # Tipagens TypeScript centralizadas
 ├── tailwind.config.js        # Tokens oficiais de cores, fontes e sombras
 └── vite.config.ts            # Build configurado com base '/LBMK/' e suporte SPA (404.html)

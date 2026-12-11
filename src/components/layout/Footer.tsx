@@ -5,7 +5,7 @@ import { useApp } from '../../context/AppContext';
 import { LabMakerLogo } from '../ui/LabMakerLogo';
 
 export const Footer: React.FC = () => {
-  const { data, playClick } = useApp();
+  const { data } = useApp();
   const about = data?.siteContent?.about;
 
   return (
@@ -13,7 +13,7 @@ export const Footer: React.FC = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 grid grid-cols-1 md:grid-cols-4 gap-10">
         {/* Coluna 1: Identidade */}
         <div className="space-y-4">
-          <Link to="/" onClick={playClick} className="inline-block focus:outline-none">
+          <Link to="/" className="inline-block focus:outline-none">
             <LabMakerLogo variant="accent" size="md" />
           </Link>
           <p className="text-sm text-brand-light/90 leading-relaxed">
@@ -39,32 +39,32 @@ export const Footer: React.FC = () => {
           </h3>
           <ul className="space-y-2.5 text-sm text-brand-light/90">
             <li>
-              <Link to="/" onClick={playClick} className="hover:text-accent transition-colors">
+              <Link to="/" className="hover:text-accent transition-colors">
                 Início & Recursos Disponíveis
               </Link>
             </li>
             <li>
-              <Link to="/equipamentos" onClick={playClick} className="hover:text-accent transition-colors">
+              <Link to="/equipamentos" className="hover:text-accent transition-colors">
                 Equipamentos, Serviços & Agenda
               </Link>
             </li>
             <li>
-              <Link to="/projetos" onClick={playClick} className="hover:text-accent transition-colors">
+              <Link to="/projetos" className="hover:text-accent transition-colors">
                 Projetos, Quadro de Tarefas & Guias
               </Link>
             </li>
             <li>
-              <Link to="/equipe" onClick={playClick} className="hover:text-accent transition-colors">
+              <Link to="/equipe" className="hover:text-accent transition-colors">
                 Nossa Equipe (Pesquisadores & Gestores)
               </Link>
             </li>
             <li>
-              <Link to="/local" onClick={playClick} className="hover:text-accent transition-colors">
+              <Link to="/local" className="hover:text-accent transition-colors">
                 Localização, Horários & Contato
               </Link>
             </li>
             <li>
-              <Link to="/acesso" onClick={playClick} className="hover:text-lime text-lime font-semibold transition-colors">
+              <Link to="/acesso" className="hover:text-lime text-lime font-semibold transition-colors">
                 Acesso Institucional / Check-in
               </Link>
             </li>
@@ -80,7 +80,6 @@ export const Footer: React.FC = () => {
             <li>
               <Link
                 to="/quest"
-                onClick={playClick}
                 className="inline-flex items-center gap-2 text-accent hover:text-lime font-semibold transition-colors"
               >
                 <Trophy className="w-4 h-4" />

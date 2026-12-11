@@ -3,7 +3,7 @@ import { MapPin, Clock, Mail, Phone, Send, Navigation, CheckCircle2 } from 'luci
 import { useApp } from '../context/AppContext';
 
 export const LocationPage: React.FC = () => {
-  const { data, pushToast, playClick } = useApp();
+  const { data, pushToast } = useApp();
   const about = data?.siteContent?.about;
 
   const [senderName, setSenderName] = useState('');
@@ -13,7 +13,6 @@ export const LocationPage: React.FC = () => {
 
   const handleSendContact = (e: React.FormEvent) => {
     e.preventDefault();
-    playClick();
     pushToast(
       'MENSAGEM ENVIADA!',
       `Obrigado, ${senderName}! A coordenação do LabMaker responderá pelo e-mail ${senderEmail}.`,

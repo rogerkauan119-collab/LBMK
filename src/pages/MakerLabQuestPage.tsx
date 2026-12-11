@@ -16,7 +16,7 @@ const MAKERLAB_QUEST_URL =
   'https://script.google.com/macros/s/AKfycbzCpPMq2tkcmXh196XDrgDL3dj5tCcrxYHbr5IeUJVskY_YRmH9Ri_mPiFGxgrvI9fMZQ/exec';
 
 export const MakerLabQuestPage: React.FC = () => {
-  const { isAuthenticated, playClick, playHover } = useApp();
+  const { isAuthenticated } = useApp();
 
   if (!isAuthenticated) {
     return <Navigate to="/acesso?redirect=/quest" replace />;
@@ -49,8 +49,6 @@ export const MakerLabQuestPage: React.FC = () => {
                 href={MAKERLAB_QUEST_URL}
                 target="_blank"
                 rel="noreferrer"
-                onClick={playClick}
-                onMouseEnter={playHover}
                 className="inline-flex items-center gap-2.5 px-8 py-4 rounded-full bg-accent hover:bg-accent-hover text-surface-ink border-2 border-surface-ink shadow-neo font-display font-bold uppercase tracking-wider text-sm sm:text-base transition-all active:translate-y-0.5"
               >
                 ACESSAR MAKERLAB QUEST

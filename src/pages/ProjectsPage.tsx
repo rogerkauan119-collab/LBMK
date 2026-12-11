@@ -44,7 +44,7 @@ const RESEARCH_LINES = [
 ];
 
 export const ProjectsPage: React.FC = () => {
-  const { data, user, isAuthenticated, saveProject, playClick, pushToast } = useApp();
+  const { data, user, isAuthenticated, saveProject, pushToast } = useApp();
   const navigate = useNavigate();
 
   const [categoryFilter, setCategoryFilter] = useState<string>('TODOS');
@@ -122,7 +122,6 @@ export const ProjectsPage: React.FC = () => {
 
   const handleCreateProject = async (e: React.FormEvent) => {
     e.preventDefault();
-    playClick();
     await saveProject({
       title,
       category,
@@ -141,7 +140,6 @@ export const ProjectsPage: React.FC = () => {
   };
 
   const handleDownloadFile = (file: ProjectFile) => {
-    playClick();
     if (file.url && file.url !== '#') {
       const a = document.createElement('a');
       a.href = file.url;
@@ -185,7 +183,6 @@ export const ProjectsPage: React.FC = () => {
               <button
                 type="button"
                 onClick={() => {
-                  playClick();
                   setShowNewModal(true);
                 }}
                 className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-accent hover:bg-accent-hover text-surface-ink font-display font-bold uppercase text-xs tracking-wider shadow-neo-sm transition-all"
@@ -259,7 +256,6 @@ export const ProjectsPage: React.FC = () => {
                 key={cat}
                 type="button"
                 onClick={() => {
-                  playClick();
                   setCategoryFilter(cat);
                 }}
                 className={`px-3.5 py-2 rounded-lg font-body font-bold uppercase text-xs border transition-all ${
@@ -396,7 +392,6 @@ export const ProjectsPage: React.FC = () => {
                   key={cat}
                   type="button"
                   onClick={() => {
-                    playClick();
                     setTutorialCategory(cat);
                   }}
                   className={`px-3 py-1.5 rounded-lg font-body font-bold text-xs uppercase border transition-all ${

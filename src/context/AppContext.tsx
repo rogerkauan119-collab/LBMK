@@ -13,7 +13,6 @@ import {
   InventoryItem,
   ProjectItem,
 } from '../types';
-import { soundFX } from '../services/soundFX';
 import { apiFetch } from '../services/apiClient';
 
 interface ToastMessage {
@@ -48,13 +47,9 @@ interface AppContextValue {
   switchProfileQuick: (role: UserRole) => Promise<void>;
   logoutToVisitor: () => void;
 
-  // Toggles SFX e CRT
-  sfxEnabled: boolean;
+  // Toggle visual CRT
   crtEnabled: boolean;
-  toggleSfx: () => void;
   toggleCrt: () => void;
-  playClick: () => void;
-  playHover: () => void;
 
   // Dados da aplicação
   data: BootstrapData | null;
@@ -138,11 +133,6 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     }
   });
 
-  const [sfxEnabled, setSfxEnabled] = useState<boolean>(() => {
-    const saved = localStorage.getItem('labmaker_sfx');
-    return saved !== null ? saved === 'true' : true;
-  });
-
   const [crtEnabled, setCrtEnabled] = useState<boolean>(() => {
     const saved = localStorage.getItem('labmaker_crt_v2');
     return saved !== null ? saved === 'true' : false;
@@ -157,13 +147,11 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     (title: string, message: string, variant: 'success' | 'error' | 'info' = 'info') => {
       const id = Date.now() + Math.floor(Math.random() * 1000);
       setToasts((prev) => [...prev, { id, title, message, variant }]);
-      if (variant === 'success') soundFX.success(sfxEnabled);
-      if (variant === 'error') soundFX.error(sfxEnabled);
       setTimeout(() => {
         setToasts((prev) => prev.filter((t) => t.id !== id));
       }, 4200);
     },
-    [sfxEnabled]
+    []
   );
 
   const dismissToast = useCallback((id: number) => {
@@ -173,10 +161,6 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   useEffect(() => {
     localStorage.setItem('labmaker_user', JSON.stringify(user));
   }, [user]);
-
-  useEffect(() => {
-    localStorage.setItem('labmaker_sfx', String(sfxEnabled));
-  }, [sfxEnabled]);
 
   useEffect(() => {
     localStorage.setItem('labmaker_crt_v2', String(crtEnabled));
@@ -210,21 +194,9 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     refreshData();
   }, [refreshData]);
 
-  const toggleSfx = () => {
-    setSfxEnabled((prev) => {
-      const next = !prev;
-      if (next) soundFX.click(true);
-      return next;
-    });
-  };
-
   const toggleCrt = () => {
-    soundFX.click(sfxEnabled);
     setCrtEnabled((prev) => !prev);
   };
-
-  const playClick = () => soundFX.click(sfxEnabled);
-  const playHover = () => soundFX.hover(sfxEnabled);
 
   const isAuthenticated = user.role !== 'VISITANTE';
 
@@ -363,7 +335,6 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   };
 
   const logoutToVisitor = () => {
-    soundFX.click(sfxEnabled);
     setUser(DEFAULT_VISITOR);
     pushToast('MODO VISITANTE ATIVO', 'Você saiu da conta autenticada e está navegando como Visitante.', 'info');
   };
@@ -425,7 +396,6 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ status }),
     });
-    soundFX.click(sfxEnabled);
     await refreshData();
   };
 
@@ -583,7 +553,6 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       body: JSON.stringify({ email: user.email, userName: user.name }),
     });
     if (res.ok) {
-      soundFX.levelUp(sfxEnabled);
       pushToast('LEVEL UP! MISSÃO CONCLUÍDA!', 'XP e insígnia adicionados ao seu perfil Maker!', 'success');
       await refreshData();
     }
@@ -704,12 +673,8 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         markAllNotificationsRead,
         switchProfileQuick,
         logoutToVisitor,
-        sfxEnabled,
         crtEnabled,
-        toggleSfx,
         toggleCrt,
-        playClick,
-        playHover,
         data,
         loading,
         error,

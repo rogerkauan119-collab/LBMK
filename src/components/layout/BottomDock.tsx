@@ -45,7 +45,7 @@ const DOCK_ITEMS: DockItem[] = [
 ];
 
 export const BottomDock: React.FC = () => {
-  const { user, playClick, playHover, pushToast } = useApp();
+  const { user, pushToast } = useApp();
   const location = useLocation();
   const navigate = useNavigate();
 
@@ -53,7 +53,6 @@ export const BottomDock: React.FC = () => {
   const isAdmin = user.role === 'ADMIN';
 
   const handleDockClick = (item: DockItem) => {
-    playClick();
     if (item.requiresInternal && isVisitor) {
       pushToast(
         'ÁREA DO PÚBLICO INTERNO',
@@ -84,7 +83,6 @@ export const BottomDock: React.FC = () => {
             <button
               type="button"
               onClick={() => handleDockClick(item)}
-              onMouseEnter={playHover}
               aria-label={lockedForVisitor ? `${item.label} (Requer Check-in/Login)` : item.label}
               aria-current={isActive ? 'page' : undefined}
               className={`relative w-11 h-11 sm:w-12 sm:h-12 rounded-[12px] flex items-center justify-center transition-all duration-200 ${
@@ -120,10 +118,8 @@ export const BottomDock: React.FC = () => {
           <button
             type="button"
             onClick={() => {
-              playClick();
               navigate('/admin');
             }}
-            onMouseEnter={playHover}
             aria-label="Painel Administrativo"
             aria-current={location.pathname.startsWith('/admin') ? 'page' : undefined}
             className={`relative w-11 h-11 sm:w-12 sm:h-12 rounded-[12px] flex items-center justify-center transition-all duration-200 ${

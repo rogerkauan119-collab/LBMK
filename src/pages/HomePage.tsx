@@ -286,7 +286,7 @@ const GOVERNANCE_CARDS = [
 ];
 
 export const HomePage: React.FC = () => {
-  const { data, isAuthenticated, playClick, playHover } = useApp();
+  const { data, isAuthenticated } = useApp();
 
   const machines = data?.machines || [];
   const services = data?.siteContent?.services || [];
@@ -350,7 +350,6 @@ export const HomePage: React.FC = () => {
   }, [isPaused, machines.length]);
 
   const handlePrevCarousel = () => {
-    playClick();
     const track = carouselTrackRef.current;
     if (!track) return;
     const halfWidth = track.scrollWidth / 2;
@@ -361,7 +360,6 @@ export const HomePage: React.FC = () => {
   };
 
   const handleNextCarousel = () => {
-    playClick();
     const track = carouselTrackRef.current;
     if (!track) return;
     track.scrollBy({ left: 370, behavior: 'smooth' });
@@ -421,8 +419,6 @@ export const HomePage: React.FC = () => {
             <div className="flex flex-wrap items-center gap-3 pt-1">
               <Link
                 to={isAuthenticated ? '/aluno?aba=agendar' : '/acesso'}
-                onClick={playClick}
-                onMouseEnter={playHover}
                 className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-brand hover:bg-brand-dark text-white font-display font-semibold text-sm tracking-wide shadow-neo-sm transition-all"
               >
                 {isAuthenticated ? 'Agendar Equipamento' : 'Acessar / Cadastrar Conta'}
@@ -431,8 +427,6 @@ export const HomePage: React.FC = () => {
 
               <Link
                 to="/equipamentos"
-                onClick={playClick}
-                onMouseEnter={playHover}
                 className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-accent hover:bg-accent-hover text-surface-ink font-display font-semibold text-sm tracking-wide shadow-sm transition-all"
               >
                 Ver Equipamentos & Agenda
@@ -440,8 +434,6 @@ export const HomePage: React.FC = () => {
 
               <Link
                 to="/projetos"
-                onClick={playClick}
-                onMouseEnter={playHover}
                 className="inline-flex items-center gap-2 px-5 py-3.5 rounded-xl bg-surface-light hover:bg-white text-brand border border-brand/20 font-display font-semibold text-sm tracking-wide transition-all"
               >
                 Projetos & Guias
@@ -687,7 +679,6 @@ export const HomePage: React.FC = () => {
                 return (
                   <div
                     key={slot.id}
-                    onMouseEnter={playHover}
                     className={`group relative rounded-2xl overflow-hidden border border-surface-ink/15 shadow-neo-sm bg-brand-dark flex flex-col justify-between p-5 ${slot.spanClass}`}
                   >
                     <img
@@ -755,7 +746,6 @@ export const HomePage: React.FC = () => {
 
             <Link
               to="/projetos"
-              onClick={playClick}
               className="self-start lg:self-auto inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-surface-light hover:bg-white text-brand border border-brand/20 font-display font-semibold text-sm transition-colors"
             >
               Acessar Guias Passo a Passo <ArrowUpRight className="w-4 h-4" />
@@ -771,7 +761,6 @@ export const HomePage: React.FC = () => {
                   key={area.id}
                   type="button"
                   onClick={() => {
-                    playClick();
                     setActiveTechArea(area.id);
                   }}
                   className={`px-4 py-2.5 rounded-xl font-display font-semibold text-sm transition-all border ${
@@ -959,7 +948,6 @@ export const HomePage: React.FC = () => {
               {services.map((srv) => (
                 <div
                   key={srv.id}
-                  onMouseEnter={playHover}
                   className="bg-surface-light rounded-2xl border border-surface-ink/10 shadow-neo-sm p-7 flex flex-col justify-between hover:-translate-y-1 transition-transform"
                 >
                   <div>
@@ -1031,7 +1019,6 @@ export const HomePage: React.FC = () => {
                     <article
                       key={cardKey}
                       onMouseEnter={() => {
-                        playHover();
                         setHoveredCardKey(cardKey);
                       }}
                       onMouseLeave={() => setHoveredCardKey(null)}
@@ -1191,7 +1178,6 @@ export const HomePage: React.FC = () => {
             {team.map((member) => (
               <article
                 key={member.id}
-                onMouseEnter={playHover}
                 className={`group rounded-2xl overflow-hidden bg-surface-light border transition-all duration-300 hover:-translate-y-1 flex flex-col ${
                   member.isLead
                     ? 'border-brand shadow-neo'
@@ -1250,7 +1236,6 @@ export const HomePage: React.FC = () => {
                     <button
                       type="button"
                       onClick={() => {
-                        playClick();
                         setOpenFaq(isOpen ? null : idx);
                       }}
                       aria-expanded={isOpen}
@@ -1345,14 +1330,12 @@ export const HomePage: React.FC = () => {
                 <div className="pt-2 grid grid-cols-2 gap-3">
                   <Link
                     to="/local"
-                    onClick={playClick}
                     className="text-center py-3 px-4 rounded-xl bg-brand hover:bg-brand-dark text-white font-display font-semibold text-xs uppercase tracking-wider transition-all"
                   >
                     Mapa do Campus
                   </Link>
                   <Link
                     to="/equipamentos#agenda"
-                    onClick={playClick}
                     className="text-center py-3 px-4 rounded-xl bg-accent hover:bg-accent-hover text-surface-ink font-display font-semibold text-xs uppercase tracking-wider transition-all"
                   >
                     Ver Agenda

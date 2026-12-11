@@ -124,8 +124,6 @@ export const Header: React.FC = () => {
     data,
     logoutToVisitor,
     markAllNotificationsRead,
-    playClick,
-    playHover,
   } = useApp();
 
   const navigate = useNavigate();
@@ -153,7 +151,6 @@ export const Header: React.FC = () => {
   }, [location.pathname, location.hash, location.search]);
 
   const navigateToTarget = (to: string) => {
-    playClick();
     setOpenMenu(null);
 
     if (to.includes('?')) {
@@ -184,7 +181,6 @@ export const Header: React.FC = () => {
   };
 
   const handleLogout = () => {
-    playClick();
     setOpenMenu(null);
     logoutToVisitor();
     navigate('/');
@@ -206,7 +202,6 @@ export const Header: React.FC = () => {
               key={item.to}
               type="button"
               onClick={() => navigateToTarget(item.to)}
-              onMouseEnter={playHover}
               className="w-full text-left p-2.5 rounded-lg hover:bg-brand/5 transition-colors flex items-start gap-3 group"
             >
               <div className="w-8 h-8 rounded-lg bg-brand/10 text-brand flex items-center justify-center shrink-0 group-hover:bg-brand group-hover:text-white transition-colors">
@@ -238,7 +233,6 @@ export const Header: React.FC = () => {
         <Link
           to="/"
           onClick={() => navigateToTarget('/')}
-          onMouseEnter={playHover}
           className="inline-flex items-center focus:outline-none shrink-0 py-0.5"
           aria-label="Ir para o início do LabMaker IFES Campus Serra"
         >
@@ -251,7 +245,6 @@ export const Header: React.FC = () => {
             <button
               type="button"
               onClick={() => navigateToTarget('/acesso')}
-              onMouseEnter={playHover}
               className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-accent hover:bg-accent-hover text-surface-ink font-body font-bold text-sm tracking-wide shadow-sm transition-all"
             >
               <UserIcon className="w-4 h-4" />
@@ -264,7 +257,6 @@ export const Header: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => {
-                    playClick();
                     setOpenMenu((prev) => (prev === 'notificacoes' ? null : 'notificacoes'));
                   }}
                   aria-label="Notificações"
@@ -298,7 +290,6 @@ export const Header: React.FC = () => {
                             <button
                               type="button"
                               onClick={() => {
-                                playClick();
                                 markAllNotificationsRead();
                               }}
                               className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-lime text-surface-ink font-body font-bold text-xs hover:brightness-105 shrink-0"
@@ -358,7 +349,6 @@ export const Header: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => {
-                    playClick();
                     setOpenMenu((prev) => (prev === 'perfil' ? null : 'perfil'));
                   }}
                   aria-label="Menu do perfil"
@@ -439,7 +429,6 @@ export const Header: React.FC = () => {
           <div
             className="relative"
             onMouseEnter={() => {
-              playHover();
               setOpenMenu('inicio');
             }}
             onMouseLeave={() => setOpenMenu((prev) => (prev === 'inicio' ? null : prev))}
@@ -447,7 +436,6 @@ export const Header: React.FC = () => {
             <button
               type="button"
               onClick={() => {
-                playClick();
                 setOpenMenu((prev) => (prev === 'inicio' ? null : 'inicio'));
               }}
               aria-expanded={openMenu === 'inicio'}
@@ -474,7 +462,6 @@ export const Header: React.FC = () => {
           <div
             className="relative"
             onMouseEnter={() => {
-              playHover();
               setOpenMenu('equipamentos');
             }}
             onMouseLeave={() =>
@@ -484,7 +471,6 @@ export const Header: React.FC = () => {
             <button
               type="button"
               onClick={() => {
-                playClick();
                 setOpenMenu((prev) => (prev === 'equipamentos' ? null : 'equipamentos'));
               }}
               aria-expanded={openMenu === 'equipamentos'}
@@ -512,7 +498,6 @@ export const Header: React.FC = () => {
           <button
             type="button"
             onClick={() => navigateToTarget('/projetos')}
-            onMouseEnter={playHover}
             className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg font-body font-bold text-sm tracking-wide transition-all border ${
               location.pathname.startsWith('/projetos')
                 ? 'bg-accent text-surface-ink border-accent shadow-sm'
@@ -532,7 +517,6 @@ export const Header: React.FC = () => {
               <div
                 className="relative"
                 onMouseEnter={() => {
-                  playHover();
                   setOpenMenu('agendar');
                 }}
                 onMouseLeave={() => setOpenMenu((prev) => (prev === 'agendar' ? null : prev))}
@@ -540,7 +524,6 @@ export const Header: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => {
-                    playClick();
                     setOpenMenu((prev) => (prev === 'agendar' ? null : 'agendar'));
                   }}
                   aria-expanded={openMenu === 'agendar'}
@@ -568,7 +551,6 @@ export const Header: React.FC = () => {
               <div
                 className="relative"
                 onMouseEnter={() => {
-                  playHover();
                   setOpenMenu('emprestimos');
                 }}
                 onMouseLeave={() =>
@@ -578,7 +560,6 @@ export const Header: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => {
-                    playClick();
                     setOpenMenu((prev) => (prev === 'emprestimos' ? null : 'emprestimos'));
                   }}
                   aria-expanded={openMenu === 'emprestimos'}
@@ -608,7 +589,6 @@ export const Header: React.FC = () => {
               <button
                 type="button"
                 onClick={() => navigateToTarget('/quest')}
-                onMouseEnter={playHover}
                 className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg font-body font-bold text-sm tracking-wide transition-all border ${
                   location.pathname.startsWith('/quest')
                     ? 'bg-accent text-surface-ink border-accent shadow-sm'

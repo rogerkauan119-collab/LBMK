@@ -41,7 +41,6 @@ export const AdminDashboard: React.FC = () => {
     updateSiteContent,
     createUserAdmin,
     updateUserRole,
-    playClick,
     pushToast,
   } = useApp();
 
@@ -98,7 +97,6 @@ export const AdminDashboard: React.FC = () => {
 
   const handleBlockSchedule = async (e: React.FormEvent) => {
     e.preventDefault();
-    playClick();
     await createBooking({
       machine_id: blockMachineId,
       date: blockDate,
@@ -111,7 +109,6 @@ export const AdminDashboard: React.FC = () => {
 
   const handleCreateMachine = async (e: React.FormEvent) => {
     e.preventDefault();
-    playClick();
     await saveMachine({
       name: macName,
       code: macCode,
@@ -129,7 +126,6 @@ export const AdminDashboard: React.FC = () => {
 
   const handleCreateInventory = async (e: React.FormEvent) => {
     e.preventDefault();
-    playClick();
     await saveInventoryItem({
       item_name: invName,
       category: invCat,
@@ -143,7 +139,6 @@ export const AdminDashboard: React.FC = () => {
 
   const handleSaveCms = async (e: React.FormEvent) => {
     e.preventDefault();
-    playClick();
     await updateSiteContent('about', {
       ...about,
       title: cmsTitle,
@@ -156,7 +151,6 @@ export const AdminDashboard: React.FC = () => {
 
   const handleCreateUser = async (e: React.FormEvent) => {
     e.preventDefault();
-    playClick();
     const ok = await createUserAdmin({
       name: uName,
       email: uEmail,
@@ -173,7 +167,6 @@ export const AdminDashboard: React.FC = () => {
 
   // Exportação CSV de Check-ins e Relatórios
   const handleExportCsv = () => {
-    playClick();
     const headers = ['ID,Tipo,Nome,Matricula,Curso,Email,Telefone,Organizacao,Motivo,DataHora'];
     const rows = checkins.map((c) =>
       [
@@ -248,7 +241,6 @@ export const AdminDashboard: React.FC = () => {
                 key={t.id}
                 type="button"
                 onClick={() => {
-                  playClick();
                   setActiveTab(t.id as AdminTab);
                 }}
                 className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-xl font-display font-bold uppercase text-xs sm:text-sm border-2 transition-all ${

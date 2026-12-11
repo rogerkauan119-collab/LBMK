@@ -158,7 +158,7 @@ export const FLOWCHART_NODES: FlowchartNodeItem[] = [
 ];
 
 export const FlowchartPage: React.FC = () => {
-  const { playClick, playHover, pushToast } = useApp();
+  const { pushToast } = useApp();
   const navigate = useNavigate();
 
   const [selectedId, setSelectedId] = useState<string>(FLOWCHART_NODES[0].id);
@@ -177,19 +177,16 @@ export const FlowchartPage: React.FC = () => {
     FLOWCHART_NODES.find((n) => n.id === selectedId) || FLOWCHART_NODES[0];
 
   const handleSelectNode = (node: FlowchartNodeItem) => {
-    playClick();
     setSelectedId(node.id);
     setEditingNote(false);
   };
 
   const startEditingNote = () => {
-    playClick();
     setDraftNote(notesByNode[selectedNode.id] ?? selectedNode.defaultNotes);
     setEditingNote(true);
   };
 
   const saveNote = () => {
-    playClick();
     const updated = { ...notesByNode, [selectedNode.id]: draftNote };
     setNotesByNode(updated);
     localStorage.setItem('labmaker_flowchart_notes', JSON.stringify(updated));
@@ -252,7 +249,6 @@ export const FlowchartPage: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => handleSelectNode(node)}
-                  onMouseEnter={playHover}
                   className={`flex-1 text-left p-4 rounded-[14px] border-[2.5px] transition-all flex items-center justify-between gap-4 ${
                     isSelected
                       ? 'bg-brand text-white border-surface-ink shadow-neo'
@@ -398,7 +394,6 @@ export const FlowchartPage: React.FC = () => {
               <button
                 type="button"
                 onClick={() => {
-                  playClick();
                   navigate(selectedNode.targetPath);
                 }}
                 className="w-full py-3.5 px-5 rounded-xl bg-accent hover:bg-accent-hover text-surface-ink border-2 border-surface-ink shadow-neo-sm font-display font-bold uppercase text-sm flex items-center justify-center gap-2 transition-all"

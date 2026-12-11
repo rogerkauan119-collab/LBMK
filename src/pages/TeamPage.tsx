@@ -4,7 +4,7 @@ import { Mail, Award, Sparkles } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 
 export const TeamPage: React.FC = () => {
-  const { data, playHover, playClick } = useApp();
+  const { data } = useApp();
   const team = data?.siteContent?.team || [];
 
   return (
@@ -29,7 +29,6 @@ export const TeamPage: React.FC = () => {
           {team.map((member) => (
             <article
               key={member.id}
-              onMouseEnter={playHover}
               className={`group relative h-[410px] rounded-[16px] overflow-hidden flex flex-col justify-end p-5 transition-all duration-300 hover:-translate-y-2 ${
                 member.isLead
                   ? 'border-[2.5px] border-accent shadow-[0_0_28px_rgba(253,185,78,0.3)]'
@@ -77,14 +76,12 @@ export const TeamPage: React.FC = () => {
           <div className="flex flex-wrap gap-3 shrink-0">
             <Link
               to="/quest"
-              onClick={playClick}
               className="px-5 py-3 rounded-xl bg-accent hover:bg-accent-hover text-surface-ink font-display font-bold uppercase text-sm border-2 border-surface-ink shadow-neo-sm"
             >
               ABRIR MAKERLAB QUEST
             </Link>
             <Link
               to="/local"
-              onClick={playClick}
               className="px-5 py-3 rounded-xl bg-brand hover:bg-brand-dark text-white font-display font-bold uppercase text-sm border border-white/20 flex items-center gap-2"
             >
               <Mail className="w-4 h-4" /> FALAR COM A COORDENAÇÃO

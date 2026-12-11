@@ -35,7 +35,7 @@ import {
 } from '../data/equipmentCatalog';
 
 export const MachinesPage: React.FC = () => {
-  const { data, user, playClick, playHover } = useApp();
+  const { data, user } = useApp();
   const navigate = useNavigate();
   const location = useLocation();
 
@@ -77,7 +77,6 @@ export const MachinesPage: React.FC = () => {
   );
 
   const goToScheduling = (tipo: 'equipamento' | 'laboratorio') => {
-    playClick();
     setSelectedMachine(null);
     setSelectedService(null);
     const target = `/aluno?aba=agendar&tipo=${tipo}`;
@@ -147,7 +146,6 @@ export const MachinesPage: React.FC = () => {
   };
 
   const scrollToSection = (id: string) => {
-    playClick();
     const el = document.getElementById(id);
     if (el) {
       el.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -277,7 +275,6 @@ export const MachinesPage: React.FC = () => {
                   key={cat}
                   type="button"
                   onClick={() => {
-                    playClick();
                     setSelectedCategory(cat);
                   }}
                   className={`px-3.5 py-2 rounded-xl font-body font-bold text-xs uppercase tracking-wide border transition-all ${
@@ -301,10 +298,8 @@ export const MachinesPage: React.FC = () => {
                   key={mac.id}
                   type="button"
                   onClick={() => {
-                    playClick();
                     setSelectedMachine(mac);
                   }}
-                  onMouseEnter={playHover}
                   className="group bg-surface-light rounded-2xl border border-surface-ink/15 shadow-neo hover:border-brand hover:shadow-neo-lg hover:-translate-y-1 transition-all flex flex-col overflow-hidden text-left"
                 >
                   <div className="relative h-48 w-full bg-brand-dark overflow-hidden border-b border-surface-ink/10">
@@ -386,10 +381,8 @@ export const MachinesPage: React.FC = () => {
                 key={srv.id}
                 type="button"
                 onClick={() => {
-                  playClick();
                   setSelectedService(srv);
                 }}
-                onMouseEnter={playHover}
                 className="group bg-surface-light rounded-2xl border border-surface-ink/15 shadow-neo hover:border-brand hover:shadow-neo-lg hover:-translate-y-1 transition-all p-6 flex flex-col justify-between text-left space-y-5"
               >
                 <div className="space-y-3.5">
@@ -444,7 +437,6 @@ export const MachinesPage: React.FC = () => {
           <button
             type="button"
             onClick={() => {
-              playClick();
               setIsSchedulingOpen((prev) => !prev);
             }}
             aria-expanded={isSchedulingOpen}
@@ -610,7 +602,6 @@ export const MachinesPage: React.FC = () => {
             <button
               type="button"
               onClick={() => {
-                playClick();
                 setSelectedMachine(null);
               }}
               className="px-5 py-2 rounded-xl bg-brand hover:bg-brand-dark text-white font-display font-semibold text-xs uppercase tracking-wider transition-colors self-end sm:self-auto"
@@ -822,7 +813,6 @@ export const MachinesPage: React.FC = () => {
             <button
               type="button"
               onClick={() => {
-                playClick();
                 setSelectedService(null);
               }}
               className="px-5 py-2 rounded-xl bg-brand hover:bg-brand-dark text-white font-display font-semibold text-xs uppercase tracking-wider transition-colors self-end sm:self-auto"
@@ -938,7 +928,6 @@ export const MachinesPage: React.FC = () => {
                         key={related.code}
                         type="button"
                         onClick={() => {
-                          playClick();
                           setSelectedService(null);
                           setSelectedMachine(related);
                         }}
